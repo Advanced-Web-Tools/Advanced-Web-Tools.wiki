@@ -21,7 +21,7 @@
 
 ## Important Notices
 
-- **Warning!** Advanced Web Tools is currently in beta, and caution is advised. [Learn more](./Important-Notices).
+- **Warning!** Advanced Web Tools is currently in alpha, and caution is advised.
 
 ## Community and Support
 

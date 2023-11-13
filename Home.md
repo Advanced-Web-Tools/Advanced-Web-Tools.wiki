@@ -7,21 +7,21 @@
 ## Getting Started
 
 - [Installation Guide](./Installation-Guide): Learn how to set up Advanced Web Tools on your server.
-- [Quick Start](../../wiki/Quick-Start): Get started quickly with a brief overview of key features.
+- [Quick Start](./Quick-Start): Get started quickly with a brief overview of key features.
 
 ## Documentation
 
-- [User Guide](../../wiki/User-Guide): Explore the features and functionalities available to end-users.
-- [Developer Guide](../../wiki/Developer-Guide): Dive into development details for contributors and developers.
-- [API Documentation](../../wiki/API-Documentation): Reference documentation for the API.
+- [User Guide](./User-Guide): Explore the features and functionalities available to end-users.
+- [Developer Guide](./Developer-Guide): Dive into development details for contributors and developers.
+- [API Documentation](./API-Documentation): Reference documentation for the API.
 
 ## Contributing
 
-- [Contribution Guidelines](../../wiki/Contribution-Guidelines): Information on how you can contribute to the project.
+- [Contribution Guidelines](./Contribution-Guidelines): Information on how you can contribute to the project.
 
 ## Important Notices
 
-- **Warning!** Advanced Web Tools is currently in beta, and caution is advised. [Learn more](../../wiki/Important-Notices).
+- **Warning!** Advanced Web Tools is currently in beta, and caution is advised. [Learn more](./Important-Notices).
 
 ## Community and Support
 

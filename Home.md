@@ -6,7 +6,7 @@
 
 ## Getting Started
 
-- [Installation Guide](../../wiki/Installation-Guide): Learn how to set up Advanced Web Tools on your server.
+- [Installation Guide](./Installation-Guide): Learn how to set up Advanced Web Tools on your server.
 - [Quick Start](../../wiki/Quick-Start): Get started quickly with a brief overview of key features.
 
 ## Documentation

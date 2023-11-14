@@ -143,8 +143,6 @@
     if(defined('DASHBOARD')) { 
 
       $name = "Plugin";  ///This is plugins name that can be used to quickly create links and paths to your resources, its not mandatory
-    
-      
 
       $nav = new navbar;
 
@@ -161,6 +159,12 @@
     `data/icons/espaol-svgrepo-com.svg`
 
 - Finally zip all your files and name the zip file whatever you like, and install it.
+- If the installation is successful you will see your plugin on `Plugins` page and new navigation item you just created.
+  ![image](https://github.com/ElStefanos/Advanced-Web-Tools/assets/46761434/d7471dac-8e65-4eae-95f9-fb9d86d3ffec)
+
+- After clicking on the new navigation item our page will be shown.
+  ![image](https://github.com/ElStefanos/Advanced-Web-Tools/assets/46761434/61f760ad-987b-4c43-bdeb-1d47385f6862)
+
 
 
 

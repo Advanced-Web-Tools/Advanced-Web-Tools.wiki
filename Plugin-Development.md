@@ -63,11 +63,10 @@
 
   ```php
   use admin\navbar;
+
   if(defined('DASHBOARD')) { 
 
     $name = "Plugin";  ///This is plugins name that can be used to quickly create links and paths to your resources, its not mandatory
-    
-    
 
     $nav = new navbar;
 
@@ -91,11 +90,10 @@
 - Your code should look like this now:<br>
   ```php
   use admin\navbar;
+
   if(defined('DASHBOARD')) { 
 
     $name = "Plugin";  ///This is plugins name that can be used to quickly create links and paths to your resources, its not mandatory
-    
-    
 
     $nav = new navbar;
 

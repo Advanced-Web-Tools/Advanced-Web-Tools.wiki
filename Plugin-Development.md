@@ -243,7 +243,7 @@ They also rely on paths that are defined as constants in AWT.
         addEngine($name, $enginePath, $version, 'start');
         ```
     - `runtime` can be `start` or `end`.
-  - ## 4.3 Blocks functions
+  - ### 4.3 Blocks functions
     - `createBlockCollection` used to register block collection or group.
       ```php
       createBlockCollection(string $collection);
@@ -267,7 +267,7 @@ They also rely on paths that are defined as constants in AWT.
         $title = array("name" => "Title", "path" => $defaultPath."titleBlock.html");
         addBlock($title, $collection);
         ```
-  - ## 4.4 Dashboard Widgets
+  - ### 4.4 Dashboard Widgets
     - `pushToWidgets` used to register widget for dashboard.
       ```php
       function pushToWidgets(array $widget);
@@ -279,3 +279,10 @@ They also rely on paths that are defined as constants in AWT.
         $page_widget = array("name" => "Pages list Widget", "src" => $src."pageListWidget.php");
         $pushToWidgets($page_widget);
         ```
+## 5. Classes
+***
+All classes are loaded automatically.
+
+
+
+

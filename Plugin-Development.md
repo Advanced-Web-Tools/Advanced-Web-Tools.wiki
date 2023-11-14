@@ -49,18 +49,18 @@
 
 > **IMPORTANT**<br>
 > Installer will **ALWAYS** create a folder for your plugin based on plugins name!
-> This means that once someone installs your plugin and you decide to change the name, that instance will **NOT** be able to update your old plugin, instead it will install it as a new one.
+> This means that once someone installs your plugin and you decide to change the name, that instance will **NOT** be able to update your old version of the plugin, instead it will install it as a new one.
 
-- In order to set the icon for the plugin you need to have icon placed in `data\icons`. Then replace `<icon>` in `plugin.xml` with the name of your icon. Ex. `icon.svg`.
+- In order to set the icon for the plugin you need to have icon placed in `data/icons`. Then replace `<icon>` in `plugin.xml` with the name of your icon. Ex. `icon.svg`.
 
-- Now we need to modify `plugin.main.php`. In this example we want to create new page for the dashboard.
+- Now we need to add PHP code to `plugin.main.php`. In this example we want to create a plugin that will add new page to the dashboard.
 
 - Firstly we need to determine if dashboard is active. For that you can use `DASHBOARD` constant.
   ```php
   if(defined('DASHBOARD')) { //Do something }
   ```
 - This way we can be sure our plugin is executing the code, only when `Dashboard` is active.
-- Now we want to create some navigation item, for dashboard. AWT's `navbar` class will be used for that.
+- Now we want to create a navigation item for dashboard. AWT's `admin\navbar` class will be used for that.
 
   ```php
   use admin\navbar;

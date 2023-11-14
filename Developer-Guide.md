@@ -17,6 +17,20 @@ Follow these steps to set up a local development environment:
    ```bash 
    git clone https://github.com/ElStefanos/Advanced-Web-Tools.git
    ```
+2. Create MySQL database
+
+3. Go to `awt-src\classes\database\databaseConfig.class.php`
+
+4. Replace following lines with your database info *Key can be randomly generated using [this](https://www.random.org/strings/?num=1&len=32&digits=on&upperalpha=on&loweralpha=on&unique=on&format=html&rnd=new) site or write whatever you want that is at least 15 character long.*
+  ```php
+    private static string $hostname = "";
+    private static string $database = "";
+    private static string $username = "";
+    private static string $password = "";
+    private static string $key = "";
+  ```
+
+5. To import tables you can download [latest release from our GitHub repository](https://github.com/ElStefanos/Advanced-Web-Tools/releases/tag/latest). Then use `database-awt.sql` file.
 
 ## 2. Understanding the Codebase
 
@@ -28,7 +42,6 @@ Explore the structure and components of the Advanced Web Tools CMS codebase.
     - `awt-src`: Houses essential files, including classes, jobs, functions, and dependencies.
     - `awt-content`: Stores plugins and themes.
     - `awt-data`: Manages uploads, cached pages, and temporary data.
-
 
 ## 3. Contributing to the Project
 
@@ -105,6 +118,8 @@ Learn how to create and integrate plugins to extend the functionality of Advance
   ```php
   addToApiExecution("plugin", $class = new Plugin);
   ```
+- **4.3 Plugin development**
+  - If you want to develop plugins you can refer to [this documentation](../Plugin-Development).
 
 ## 5. Theming
 

@@ -24,7 +24,7 @@
   cd Plugin/
   ```
 
-- Now we need to create `plugin.xml`, `plugin.main.php` and `data\icons` directory.
+- Now we need to create `plugin.xml`, `plugin.main.php` and `data/icons` directory.
 
   ```bash
   touch plugin.xml
@@ -33,7 +33,7 @@
   mkdir data/icons
   ```
 
-- In order to tell Installer more about plugin, you need to write some info into the `plugin.xml`.
+- In order to tell `Installer` more about your plugin, you need to write some info into the `plugin.xml`.
 - Use whatever IDE you'd like for that. Content of the `plugin.xml` should look like this:
 
   ```xml
@@ -42,13 +42,14 @@
     <name>Plugin</name>
     <version>0.0.1</version>
     <description>Plugin Tutorial </description>
-    <icon>null</icon>
+    <icon></icon>
   </plugin>
   ```
 - Modify the values such as `name` , `version`, `description` and `icon` to your liking.
 
 > **IMPORTANT**<br>
 > Installer will **ALWAYS** create a folder for your plugin based on plugins name!
+> This means that once someone installs your plugin and you decide to change the name, that instance will **NOT** be able to update your old plugin, instead it will install it as a new one.
 
 - In order to set the icon for the plugin you need to have icon placed in `data\icons`. Then replace `<icon>` in `plugin.xml` with the name of your icon. Ex. `icon.svg`.
 
@@ -165,10 +166,47 @@
 - After clicking on the new navigation item our page will be shown.
   ![image](https://github.com/ElStefanos/Advanced-Web-Tools/assets/46761434/61f760ad-987b-4c43-bdeb-1d47385f6862)
 
+## 3. Constants And Global Variables
+
+***
+
+Plugins work by sharing variables that are crucial for plugins proper work.
+They also rely on paths that are defined as constants in AWT.
+
+ - **3.1 Constants**
+
+   - `ROOT`: This constant provides path to to the base directory where AWT is located.
+   - `SRC`: This constant provides path to `awt-src` directory.
+   - `CLASSES`: This constant provides path to `classes` directory.
+   - `ADMIN`: This constant provides path to `awt-admin` directory.
+   - `FUNCTIONS`: This constant provides path to `functions` directory.
+   - `JOBS`: This constant provides path to `jobs` directory.<br>
+
+   - `DATA`: This constant provides path to `awt-data` directory.
+   - `CACHE`: This constant provides path to `cache` directory.
+   - `UPLOADS`: This constant provides path to `uploads` directory.
+   - `TEMP`: This constant provides path to `temp` directory.<br>
+
+   - `CONTENT`: This constant provides a path to the directory where `plugins` and `themes` are installed.
+   - `PLUGINS`: This constant provides a path to the directory where `plugins` are installed.
+   - `THEMES`: This constant provides a path to the directory where `themes` are installed.
+
+   - `WHITELIST`: Defines if whitelist is enabled.
+   - `WHITELIST_LIST`: Contains list of IP addresses that are allowed.
+   - `USE_PLUGINS`: Defines if plugins are enabled.
+   - `HOSTNAME_PATH`: Contains a subdirectory where AWT is installed.
+   - `HOSTNAME`: Contains a domain name from where AWT is being accessed from.
 
 
-
-
-
-
+ - **3.2 Global variables**
+   - `dependencies`: A array used to register dependency. Used keys are `high`, `medium`, `low`. Keys represent importance of dependencies.
+   - `engines`: A array used to register an engine. Used keys are `start` and `end`. Keys represent when the engine is being loaded.
+   - `plugins`: Contains list of installed plugins.
+   - `navbar`: A array used to register navigation item with the dashboard.
+   - `pluginPages`: A array used to register new plugin page. Key must be set. Key should be named after the page.
+   - `dashboardWidgets`: A array used to register widgets that are shown on the dashboard.
+   - `loadedPlugins`: Contains a list of loaded plugins.
+   - `pluginBlocks`: A array used to register new block group for the page editor.
+   - `loadedBlocks`: Contains a list of loaded blocks.
+   - `widgets`: Not implemented yet, but will be used to create widgets on pages.
 

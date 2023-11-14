@@ -62,11 +62,12 @@
 - Now we want to create some navigation item, for dashboard. AWT's `navbar` class will be used for that.
 
   ```php
+  use admin\navbar;
   if(defined('DASHBOARD')) { 
 
     $name = "Plugin";  ///This is plugins name that can be used to quickly create links and paths to your resources, its not mandatory
     
-    use admin\navbar;
+    
 
     $nav = new navbar;
 
@@ -89,12 +90,12 @@
   <br>
 - Your code should look like this now:<br>
   ```php
-
+  use admin\navbar;
   if(defined('DASHBOARD')) { 
 
     $name = "Plugin";  ///This is plugins name that can be used to quickly create links and paths to your resources, its not mandatory
     
-    use admin\navbar;
+    
 
     $nav = new navbar;
 
@@ -140,12 +141,12 @@
   - `plugin.main.php`:
     ```php
      <?php
-
+    use admin\navbar;
     if(defined('DASHBOARD')) { 
 
       $name = "Plugin";  ///This is plugins name that can be used to quickly create links and paths to your resources, its not mandatory
     
-      use admin\navbar;
+      
 
       $nav = new navbar;
 

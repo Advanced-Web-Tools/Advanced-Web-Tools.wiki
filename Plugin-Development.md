@@ -197,6 +197,11 @@ They also rely on paths that are defined as constants in AWT.
    - `HOSTNAME_PATH`: Contains a subdirectory where AWT is installed.
    - `HOSTNAME`: Contains a domain name from where AWT is being accessed from.
 
+   - `DASHBOARD`: Only available if dashboard is active.
+   - `JOB`: Only available if dashboard job is active. Example `signInOut` job for dashboard.
+   - `THEME_EDIT`: Only available if theme editor page is active.
+   - `API`: Only available if current page is `api.php`.
+
 
  - **3.2 Global variables**
    - `dependencies`: A array used to register dependency. Used keys are `high`, `medium`, `low`. Keys represent importance of dependencies.
@@ -209,5 +214,6 @@ They also rely on paths that are defined as constants in AWT.
    - `pluginBlocks`: A array used to register new block group for the page editor.
    - `loadedBlocks`: Contains a list of loaded blocks.
    - `widgets`: Not implemented yet, but will be used to create widgets on pages.
+   - `api_executors`: This is only available when current page is `api.php`.
 
-
+## 4. Important functions

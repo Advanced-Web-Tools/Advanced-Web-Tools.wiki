@@ -173,7 +173,7 @@
 Plugins work by sharing variables that are crucial for plugins proper work.
 They also rely on paths that are defined as constants in AWT.
 
- - **3.1 Constants**
+ - ### 3.1 Constants
 
    - `ROOT`: This constant provides path to to the base directory where AWT is located.
    - `SRC`: This constant provides path to `awt-src` directory.
@@ -203,7 +203,7 @@ They also rely on paths that are defined as constants in AWT.
    - `API`: Only available if current page is `api.php`.
 
 
- - **3.2 Global variables**
+ - ### 3.2 Global variables
    - `dependencies`: A array used to register dependency. Used keys are `high`, `medium`, `low`. Keys represent importance of dependencies.
    - `engines`: A array used to register an engine. Used keys are `start` and `end`. Keys represent when the engine is being loaded.
    - `plugins`: Contains list of installed plugins.
@@ -217,3 +217,65 @@ They also rely on paths that are defined as constants in AWT.
    - `api_executors`: This is only available when current page is `api.php`.
 
 ## 4. Important functions
+
+
+  - ### 4.1 Dependency functions
+    - `addDependency`: This function is used to register new dependency with plugin loader.
+      ```php
+      addDependency($priority, $name, $path, $version = '');
+      ```
+      - Usage of this function:
+        ```php
+        $dependenciePath = PLUGINS.'floatingNavigation'.DIRECTORY_SEPARATOR.'src'.DIRECTORY_SEPARATOR.'floatingEditor.fun.php';
+        addDependency('high', 'floatingNavigation', $dependenciePath, '0.0.1');
+        ```
+  - ## 4.2 Engines functions
+    - `addEngine`: This function is used to register new engine.
+      ```php
+      addEngine(string $name, string $path, string $version, string $runtime);
+      ```
+      - Usage of this function:
+        ```php
+        $name = 'awtMetrics';
+        $version = "0.0.1";
+        $src = PLUGINS.'awtMetrics'.DIRECTORY_SEPARATOR.'src'.DIRECTORY_SEPARATOR;
+        $enginePath = $src.'awtMetrics.php';
+        addEngine($name, $enginePath, $version, 'start');
+        ```
+    - `runtime` can be `start` or `end`.
+  - ## 4.3 Blocks functions
+    - `createBlockCollection` used to register block collection or group.
+      ```php
+      createBlockCollection(string $collection);
+      ```
+      - Usage of this function:
+        ```php
+        $collection = "Default Blocks";
+        createBlockCollection($collection);
+        ```
+    - `checkForCollection` check if block collection exists. Returns boolean.
+      ```php
+      function checkForCollection(string $collection) : bool;
+      ```
+    - `addBlock` used to add block to collection.
+      ```php
+      addBlock(array $block, string $collection);
+      ```
+      - Usage of this function:
+        ```php
+        $collection = "Default Blocks";
+        $title = array("name" => "Title", "path" => $defaultPath."titleBlock.html");
+        addBlock($title, $collection);
+        ```
+  - ## 4.4 Dashboard Widgets
+    - `pushToWidgets` used to register widget for dashboard.
+      ```php
+      function pushToWidgets(array $widget);
+      ```
+      - Usage of this function:
+        ```php
+        $name = "awtDashboardWidgets";
+        $src = PLUGINS.$name.DIRECTORY_SEPARATOR.'src'.DIRECTORY_SEPARATOR;
+        $page_widget = array("name" => "Pages list Widget", "src" => $src."pageListWidget.php");
+        $pushToWidgets($page_widget);
+        ```

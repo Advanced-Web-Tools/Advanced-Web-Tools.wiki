@@ -13,7 +13,7 @@
 
 - [User Guide](./User-Guide): Explore the features and functionalities available to end-users.
 - [Developer Guide](./Developer-Guide): Dive into development details for contributors and developers.
-- [API Documentation](./API-Documentation): Reference documentation for the API.
+- [Plugin Development](./Plugin-Development): learn to create plugins.
 
 ## Contributing
 

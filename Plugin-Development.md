@@ -46,11 +46,122 @@
   </plugin>
   ```
 - Modify the values such as `name` , `version`, `description` and `icon` to your liking.
+
+> **IMPORTANT**<br>
+> Installer will **ALWAYS** create a folder for your plugin based on plugins name!
+
 - In order to set the icon for the plugin you need to have icon placed in `data\icons`. Then replace `<icon>` in `plugin.xml` with the name of your icon. Ex. `icon.svg`.
 
-- Now we need to modify `plugin.main.php`.
+- Now we need to modify `plugin.main.php`. In this example we want to create new page for the dashboard.
 
+- Firstly we need to determine if dashboard is active. For that you can use `DASHBOARD` constant.
+  ```php
+  if(defined('DASHBOARD')) { //Do something }
+  ```
+- This way we can be sure our plugin is executing the code, only when `Dashboard` is active.
+- Now we want to create some navigation item, for dashboard. AWT's `navbar` class will be used for that.
 
+  ```php
+  if(defined('DASHBOARD')) { 
+
+    $name = "Plugin";  ///This is plugins name that can be used to quickly create links and paths to your resources, its not mandatory
+    
+    use admin\navbar;
+
+    $nav = new navbar;
+
+  }
+  ```
+- To create new navigation item you can call `addItemMethod` and `HOSTNAME` (to obtain the domain name) constant. Pass the array to the method to create link information:
+  ```php
+  $nav->addItem(array('name' => 'Plugin', 'link' => HOSTNAME . 'awt-admin/?page=Tutorial', 'permission' => 2));
+  ```
+  - `name`: Used as a text for the navigation item.
+  - `link`: URL to the page.
+  - `permission`: This will determine for what account type the item will be shown.
+  - `icon`: Link icon not shown here but can be created like this: <br><br>
+    ```php
+    $location = HOSTNAME . 'awt-content/plugins/'. $name .'/data/icons/';
+    $nav->addItem(array('icon' => $location . '<your-icon>', 'name' => 'Plugin', 'link' => HOSTNAME . 'awt-admin/?page=Tutorial', 'permission' => 2));
+    ```
+    <br>
+  - `attr`: HTML attributes that are written when creating navigation item. Example: `'attr' => 'target="_blank"'`.
+  <br>
+- Your code should look like this now:<br>
+  ```php
+
+  if(defined('DASHBOARD')) { 
+
+    $name = "Plugin";  ///This is plugins name that can be used to quickly create links and paths to your resources, its not mandatory
+    
+    use admin\navbar;
+
+    $nav = new navbar;
+
+    $location = HOSTNAME . 'awt-content/plugins/'. $name .'/data/icons/';
+    
+    $nav->addItem(array('icon' => $location . '<your-icon>', 'name' => 'Plugin', 'link' => HOSTNAME . 'awt-admin/?page=Tutorial', 'permission' => 2));
+  }
+  ```
+
+- Now we need to register new navigation item. AWT has globally reserverd variables that are used for registration. We are using `$navbar` array for this.
+  ```php
+  array_push($navbar, $nav);
+  ```
+
+- For the end we need to register new page for the plugin.
+  - Create new file:
+    ```bash
+     touch plugin.page.php
+    ```
+  - Write content to it:
+    ```php
+       <?php
+       echo "Hello from my first plugin!";
+    ```
+  - Now in `plugin.main.php` we need to register the page. Using global array `$pluginPages` and `PLUGINS` constant.
+    ```php
+    $pluginPages['Tutorial'] = PLUGINS.$name.DIRECTORY_SEPARATOR.'plugin.page.php';
+    ```
+  > **IMPORTANT**
+  > $pluginPages array must have a key that corresponds to `location` page name in the `$nav->addItem()`, at the end of the `location` you must create a $_GET parameter `page=<page name>`.
+
+- This is how your basic plugin should look like:
+  - `plugin.xml`:
+    ```xml
+    <?xml version="1.0"?>
+      <plugin>
+      <name>Plugin</name>
+      <version>0.0.1</version>
+      <description>Plugin Tutorial </description>
+      <icon>espaol-svgrepo-com.svg</icon>
+    </plugin>
+    ```
+  - `plugin.main.php`:
+    ```php
+     <?php
+
+    if(defined('DASHBOARD')) { 
+
+      $name = "Plugin";  ///This is plugins name that can be used to quickly create links and paths to your resources, its not mandatory
+    
+      use admin\navbar;
+
+      $nav = new navbar;
+
+      $location = HOSTNAME . 'awt-content/plugins/'. $name .'/data/icons/';
+    
+      $nav->addItem(array('icon' => $location . 'espaol-svgrepo-com.svg', 'name' => 'Plugin', 'link' => HOSTNAME . 'awt-admin/?page=Tutorial', 'permission' => 2));
+    
+      array_push($navbar, $nav);
+
+      $pluginPages['Tutorial'] = PLUGINS.$name.DIRECTORY_SEPARATOR.'plugin.page.php';
+    }
+    ```
+  - Directory structure: <br>
+    `data/icons/espaol-svgrepo-com.svg`
+
+- Finally zip all your files and name the zip file whatever you like, and install it.
 
 
 

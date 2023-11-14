@@ -104,7 +104,7 @@
   }
   ```
 
-- Now we need to register new navigation item. AWT has globally reserverd variables that are used for registration. We are using `$navbar` array for this.
+- Now we need to register new navigation item. AWT has globally reserved variables that are used for registration. We are using `$navbar` array for this.
   ```php
   array_push($navbar, $nav);
   ```
@@ -209,4 +209,5 @@ They also rely on paths that are defined as constants in AWT.
    - `pluginBlocks`: A array used to register new block group for the page editor.
    - `loadedBlocks`: Contains a list of loaded blocks.
    - `widgets`: Not implemented yet, but will be used to create widgets on pages.
+
 

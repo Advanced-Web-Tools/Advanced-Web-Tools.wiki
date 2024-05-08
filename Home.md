@@ -1,31 +1,29 @@
-# Welcome to the Advanced Web Tools Wiki
+# Welcome to AWT Wiki!
 
-## Introduction
+### 1. Introduction
 
-**Advanced Web Tools** is an open-source project aimed at creating the fastest and most feature-rich Content Management System (CMS). This wiki serves as a central hub for documentation, guidelines, and useful resources related to the project.
+**Advanced Web Tools (AWT)** is an open-source project aimed at  creating the fastest and most feature-rich Content Management System  (CMS). This Wiki serves as a central hub for documentation, guidelines,  and useful resources related to the project.
 
-## Getting Started
+### 2. Getting Started
 
-- [Installation Guide](./Installation-Guide): Learn how to set up Advanced Web Tools on your server.
-- [Quick Start](./Quick-Start): Get started quickly with a brief overview of key features.
+- [[Installation Guide](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/wiki/Home/Installation-Guide)](./Installation-Guide): Learn how to set up Advanced Web Tools on your server.
+- [[Quick Start](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/wiki/Home/Quick-Start)](./Quick-Start): Get started quickly with a brief overview of key features.
 
-## Documentation
+### 3. Documentation
 
-- [User Guide](./User-Guide): Explore the features and functionalities available to end-users.
-- [Developer Guide](./Developer-Guide): Dive into development details for contributors and developers.
-- [Plugin Development](./Plugin-Development): learn to create plugins.
+- [[User Guide](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/wiki/Home/User-Guide)](./User-Guide): Explore the features and functionalities available to end-users.
 
-## Contributing
+- [[Developer Guide](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/wiki/Home/Developer-Guide)](./Developer-Guide): Dive into development details for contributors and developers.
 
-- [Contribution Guidelines](./Contribution-Guidelines): Information on how you can contribute to the project.
+- [[Plugin Development](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/wiki/Home/Plugin-Development)](./Plugin-Development): learn to create plugins.
 
-## Important Notices
+###   4. Contributing
 
-- **Warning!** Advanced Web Tools is currently in alpha, and caution is advised.
+- [[Contribution Guidelines](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/wiki/Contribution-Guidelines)](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/wiki/Contribution-Guidelines): Information on how you can contribute to the project.
 
-## Community and Support
+### 5.  Community and Support
 
-- [Issue Tracker](https://github.com/ElStefanos/Advanced-Web-Tools/issues): Report issues or suggest enhancements.
+- [[Issue Tracker](https://github.com/ElStefanos/Advanced-Web-Tools/issues)](https://github.com/ElStefanos/Advanced-Web-Tools/issues): Report issues or suggest enhancements.
 
 Thank you for using Advanced Web Tools! We appreciate your support and contributions.
 

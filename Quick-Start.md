@@ -1,5 +1,3 @@
-# Quick Start Guide
-
 Welcome to Advanced Web Tools! This quick start guide will help you get up and running with our CMS in no time.
 
 ## 1. Installation

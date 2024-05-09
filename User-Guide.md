@@ -18,9 +18,9 @@ It's the first page you will see when signing in. From there you can control and
 
    <image here>
 
-      1. Go to the pages tab on your dashboard.
+   1. Go to the pages tab on your dashboard.
 
-      2. In the text-box at the top enter the name of the page and click create.
+   2. In the text-box at the top enter the name of the page and click create.
 
 ![Screenshot from 2024-05-09 14-19-08](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/ab1f24d9-8741-4bbc-b0e6-0dcd3122d4a1)
    ​     
@@ -76,3 +76,57 @@ It's the first page you will see when signing in. From there you can control and
 
 ![Screenshot from 2024-05-09 14-20-59](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/951ea08b-ee94-41c6-b164-fba1dcc595da)
 
+
+
+## 3. Themes
+
+​	Themes are used to give your website unique look, and feeling. 
+
+### 1. Installing themes from local package
+
+1.  Go to your themes page.
+
+2.  Click **Add new theme** button at the top.
+
+3. Click the green **Add new theme** that appeared, to open file explorer.
+
+4.  Locate the ***.zip*** file you downloaded or created, and select it.
+
+5.  If everything is good, you can proceed by clicking green **Install** at the bottom of the prompt. If not installer will inform you and cancel the process.
+
+6.  Enable the theme.
+
+   <insert image><insert image><insert image><insert image>
+
+
+
+
+![Screenshot from 2024-05-09 15-36-42](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/34167346-3127-429a-aabb-234d6110da6e)
+
+![Screenshot from 2024-05-09 15-37-03](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/33a209e2-aa94-4100-8d54-e9c2493cb212)
+
+![Screenshot from 2024-05-09 15-37-17](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/70ed3287-dbf8-49af-a90b-12854dd2c16c)
+
+![Screenshot from 2024-05-09 15-42-00](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/0e979e13-be46-4fd2-bdf1-a7927c704307)
+
+
+
+
+
+
+### 2. Installing themes from the store
+
+1.  Go to your store page.
+2.  Find the theme you like.
+3.  Click the blue **Install** button.
+4.  Wait until button is showing **Reload required** text.
+5.  Go to the themes page and enable the theme you installed.
+
+
+
+### 3. Removing the theme
+
+1.  Go to the themes page.
+2.  Make sure the theme you are about to remove is not the only one installed and that it's not selected. Otherwise **AWT** will not allow you to do that.
+3.  Hover over the desired theme's card, and click on the red button in the top right.
+4.  A prompt will appear informing you of the consequences. To confirm click **Delete** button.

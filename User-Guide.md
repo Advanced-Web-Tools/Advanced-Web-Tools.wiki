@@ -1,5 +1,3 @@
-# User guide
-
 ## 1. Dashboard
 
 In AWT, dashboard is designed to be sleek, modern and familiar. 

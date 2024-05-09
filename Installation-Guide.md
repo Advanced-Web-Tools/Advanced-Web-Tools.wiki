@@ -1,4 +1,4 @@
-Prerequisites:
+## Prerequisites
 
 1. A web server (Apache or NGINX)
 2. A database (MySQL, MariaDB etc..)
@@ -16,7 +16,7 @@ If you don't have anything from above (besides Internet). Refer to one of the gu
 
 <br>
 
-And finally:
+## Instructions
 
 1. **Download**:  Obtain the latest release from our [GitHub repository](https://github.com/ElStefanos/Advanced-Web-Tools/releases/latest).
 
@@ -29,7 +29,7 @@ And finally:
 5. **Setup**: Navigate to your website's URL, and the installation wizard will guide you through the setup process.
 
 
-#Linux permissions:
+## Linux permissions
 
 If installation is failing make sure that your directory has `644` permissions.
 

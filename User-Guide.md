@@ -50,7 +50,29 @@ It's the first page you will see when signing in. From there you can control and
      7. `Scene`: Place where you can see what is happening in real time.
 4. In **AWT** everything that is shown on the site is made of block. To add content to your page, click the green button in top right ***Add Block***.
 5. Blocks are grouped together, whenever you install new **plugin** and it comes with blocks. The new group will be shown. To add new block to the page click on the group to expand it, then click on the one of the items that appear.  <insert image> <insert image> <insert image>
+
+
+![Screenshot from 2024-05-09 14-19-40](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/23d9182b-fec4-43b8-8673-fc843c6473d0)
+
+![Screenshot from 2024-05-09 14-19-47](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/18d97295-5d8c-4e4d-803b-804766f49864)
+
+
+![Screenshot from 2024-05-09 14-20-16](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/ba3d32e4-238d-46cf-a12d-ea1c4e550d74)
+
+
 6. Block options, are visible after certain block is selected. They are unique to each block. <insert block>
+
+![Screenshot from 2024-05-09 14-20-43](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/7843f9f0-abcb-4d19-b0f7-943dd505695f)
+
+
+
 7. To move block simply click and hold near the highlighted edge.
 8. To edit text  click on it, a pop-up will appear which is used for formating format it. **Be sure to highlight desired text first!** <insert image>
+
+![Screenshot from 2024-05-09 14-21-16](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/f8553832-8c20-4095-b9d1-78b70ed27f74)
+
+
 9. To insert blocks between each other hover on the block above the place you want to insert it. A plus will appear, clicking it will open block menu.
+
+![Screenshot from 2024-05-09 14-20-59](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/951ea08b-ee94-41c6-b164-fba1dcc595da)
+

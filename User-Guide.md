@@ -1,5 +1,3 @@
-# User Guide
-
 Firstly you need to access your dashboard by going to `yourdomain/awt-admin`.
 
 

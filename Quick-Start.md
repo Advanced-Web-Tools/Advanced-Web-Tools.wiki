@@ -9,7 +9,7 @@ Follow these steps to install Advanced Web Tools on your server:
 3. Move the CMS files to your web server's root directory.
 4. Access your website's URL to initiate the installation wizard.
 
-For detailed instructions, refer to the [Installation Guide](../../wiki/Installation-Guide).
+For detailed instructions, refer to the [Installation Guide](../wiki/Installation-Guide).
 
 ## 2. Explore Features
 

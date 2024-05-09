@@ -1,6 +1,6 @@
 # Installation Guide
 
-1. Download latest version of [AWT](https://github.com/ElStefanos/Advanced-Web-Tools/releases/tag/latest)
+1. Download latest version of [AWT](https://github.com/ElStefanos/Advanced-Web-Tools/releases/latest)
 2. Open your desired install location
 3. Unzip the file.
 4. Move the files to your web server directory.

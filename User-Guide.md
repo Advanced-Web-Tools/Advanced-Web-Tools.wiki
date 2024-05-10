@@ -143,5 +143,56 @@ Customization of your website is varying from theme to theme. Each theme has it'
 
 4.  To revert any changes click **Revert changes**.
 
-
 ​	
+
+# 4.  Plugins
+
+Plugins or addons are used to extend your website functionality and provide new stuff and features.
+
+Example: blocks, animations, statistics, 2FA, ecommerce, dashboard customization etc..
+
+
+
+## 1. Installing plugins from local packages
+
+1.   Go to your plugins page.
+
+2.   Click **Add new plugin** button at the top.
+
+3.   Click the green **Add new plugin** that appeared, to open file explorer.
+
+4.   Locate the ***.zip*** file you downloaded or created, and select it.
+
+5.   If everything is good, you can proceed by clicking green **Install** at the bottom of the prompt. If not installer will inform you and cancel the process.
+
+6.   To enable the plugin you might need to allow it to use database first. If plugin doesn't require database you can enable it straightaway.
+
+
+
+![Screenshot from 2024-05-10 14-27-28](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/31ded8c2-7fa2-4d07-bb57-d84f1dd2d25f)
+
+![Screenshot from 2024-05-10 14-27-34](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/27ba9844-bb8f-4330-a679-8497b4ddbb93)
+
+![Screenshot from 2024-05-10 14-27-44](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/b3352655-1a7d-4d79-9c5f-dcb055733bd9)
+
+![Screenshot from 2024-05-10 14-27-51](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/13304266-3079-496d-b131-7fd383227027)
+
+
+
+
+## 2. Installing plugins from the store.
+
+1.   Go to your store page.
+2.   Find the plugin you like.
+3.   Click the blue **Install** button.
+4.   Wait until button is showing **Reload required** text.
+5.   Go to the plugins page and enable the plugin you installed.
+
+
+
+## 3. Removing plugins
+
+1.   Go to your plugins page.
+2.   Click uninstall on the plugin you don't want to use anymore.
+
+**BE CAREFUL! SOME PLUGINS MAY DEPEND ON OTHER PLUGINS WHICH MAY BREAK YOUR WEBSITE!**

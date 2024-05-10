@@ -821,6 +821,699 @@ Methods:
 
 
 
+### 5.14 menu/menu
+
+```php
+class menu {
+    public array $menus;
+    public array $activeMenu;
+    private object $dataBase;
+    private object $mysqli;
+
+    public function __construct()
+    {
+        $this->dataBase = new databaseConfig;
+        $this->dataBase->checkAuthority() == 1 or die("Fatal error database access for " . $this->dataBase->getCaller() . " was denied");
+        $this->mysqli = $this->dataBase->getConfig();
+        $stmt = $this->mysqli->prepare("SELECT * FROM `awt_menus` ORDER BY `id` ASC;");
+        $stmt->execute();
+        $this->menus = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+    }
+}
+```
+
+Usage:
+
+1.  Changing active menus.
+2.  CRUD operations for menus.
+
+
+
+Methods:
+
+- `public function setActiveMenu(string $name) : void`: Changes active menu.
+- `public function getActiveMenus() : array`: Returns active menu.
+- `public function retrieveMenuItems() : array`: Returns menu content.
+- `public function createMenu(string $name, string $items) : void`: Creates new menu.
+- `public function updateMenu(string $name, string $items) : void`: Updates menu content.
+- `public function retrieveAllMenus() : array`: Fetches all menus.
+
+
+
+### 5.15 notifications/attention
+
+```php
+class attention
+{
+	private string $caller;
+    private string $reason;
+    private int $solved;
+    private object $mysqli;
+    private databaseConfig $databaseConfig;
+    public function __construct(string $caller, string $message)
+    {
+        $this->caller = $caller;
+        $this->reason = $message;
+
+        $this->solved = 0;
+
+        $this->databaseConfig = new databaseConfig();
+    }
+}
+```
+
+Usage:
+
+1. Inform user about issues that needs to be resolved.
+
+
+
+Methods:
+
+- `public function raiseOnMissingPlugin(string $pluginName): bool`: Raises attention on missing plugin.
+- `public function raiseOnMissingDatabasePermission() : bool`: Raises attention on missing database access.
+- `public function getUnresolved(): array`: Gets all problems that user didn't solve.
+- `public function setAsSolved(int $id) : void`: Sets a problem as solved.
+
+
+
+### 5.16 notifications/notifications
+
+```php
+class notifications {
+    private object $mysqli;
+    private object $database;
+    public string $caller;
+    public string $content;
+    public string $importance; 
+    public function __construct(string $caller = "", string $content = "", string $importance = "low") 
+    {
+
+        $this->caller = $caller;
+        $this->content = $content;
+        $this->importance = $importance;
+
+        $this->database = new databaseConfig();
+
+        $this->database->checkAuthority() == 1 or die("Fatal error database access for " . $this->database->getCaller() . " was denied");
+
+        $this->mysqli = $this->database->getConfig();
+
+    }
+}
+```
+
+Usage:
+
+1. Informs all users about actions taken by other users.
+2. Informs all users about incidents like: (trying to access database without permission).
+
+
+
+Methods:
+
+- `public function lateConstruct(string $caller = "", string $content = "", string $importance = "low")`: Allows class to be inherited without `parent::_construct()`.
+- `public function createNotification(string $caller, string $content, string $importance)`: Creates notification retroactively.
+- `public function pushNotification()`: Pushes notification to database.
+- `public function getNotifications(int $limit)`: Fetches notifications.
+- `public function getNotificationsOfType(int $limit, string $type)`: Gets only certain notifications. Current types (priorities) are:
+  1. incident
+  2. notice (user actions)
+  3. high
+  4. medium
+  5. low
+- `public function getNotificationsByDate(string $date, string $type)` : Gets notifications by date and type.
+
+
+
+### 5.18 paging/editor
+
+```php
+class editor extends paging
+{
+    public function __construct(array $pluginPages)
+    {
+        parent::__construct($pluginPages);
+
+        $this->database = new databaseConfig;
+
+        $this->database->checkAuthority() == 1 or die("Fatal error database access for " . $this->database->getCaller() . " was denied");
+
+        $this->mysqli = $this->database->getConfig();
+    }
+    
+}
+```
+
+Usage: 
+
+1.  CRUD operations for pages.
+
+
+
+Methods: 
+
+- `public function updatePage(string $name, string $page, string $status = "live", int $override = 0)`: Updates page content.
+- `public function uploadPage(string $name, string $page, string $status = "live", int $override = 0)`: Saves the page for the first time.
+- `public function createEmptyPage(string $name) : bool`: Creates new page.
+- `public function loadPageEdit(int $id)`: Loads the page for editor.
+- `public function getEveryPage() : array`: Fetches the list of pages.
+- `public function changeInfo(int $id, string $change, string $value) : bool` : Changes page information `change` (name of the change), `value` new `change`'s value.
+- `public function deletePage(int $id) : bool`: Deletes the page.
+
+
+
+### 5.19 paging/paging
+
+```php
+class paging extends cache
+{
+    protected array $adminPages;
+    protected array $pluginPages;
+    public array $pages;
+    private object $database;
+    private object $mysqli;
+    public function __construct(array $pluginPages)
+    {
+        $this->pages = array();
+
+        $this->adminPages = array(
+            'Dashboard' => ADMIN . 'pages' . DIRECTORY_SEPARATOR . 'dashboard.php',
+            'Themes' => ADMIN . 'pages' . DIRECTORY_SEPARATOR . 'themes.php',
+            'Plugins' => ADMIN . 'pages' . DIRECTORY_SEPARATOR . 'plugins.php',
+            'Store' => ADMIN . 'pages' . DIRECTORY_SEPARATOR . 'store.php',
+            'Settings' => ADMIN . 'pages' . DIRECTORY_SEPARATOR . 'settings.php',
+            'Accounts' => ADMIN . 'pages' . DIRECTORY_SEPARATOR . 'accounts.php',
+            'Customize' => ADMIN . 'pages' . DIRECTORY_SEPARATOR . 'customize.php',
+            'Pages' => ADMIN . 'pages' . DIRECTORY_SEPARATOR . 'pages.php',
+            'Media' => ADMIN . 'pages' . DIRECTORY_SEPARATOR . 'media.php',
+            'Page Editor' => ADMIN . 'pages' . DIRECTORY_SEPARATOR . 'pageEditor.php',
+            'Menus' => ADMIN . 'pages' . DIRECTORY_SEPARATOR . 'menus.php',
+            'Mail' => ADMIN . 'pages' . DIRECTORY_SEPARATOR . 'mail.php',
+            'Theme Editor' => ADMIN . 'pages' . DIRECTORY_SEPARATOR . 'themeEditor.php',
+        );
+
+        $this->pluginPages = $pluginPages;
+
+        $this->database = new databaseConfig;
+
+        $this->database->checkAuthority() == 1 or die("Fatal error database access for " . $this->database->getCaller() . " was denied");
+
+        $this->mysqli = $this->database->getConfig();
+    }
+}   
+```
+
+Usage:
+
+1. Fetches live and saved pages.
+2. Handles built-in pages for themes.
+3. Handles built-in admin pages.
+
+
+
+Methods:
+
+- `public function addBuiltInPage(string $name, string $path, string $description = '')`: Adds new built-in page (plugins or themes).
+- `public function getPage(bool $loadAdmin = false, bool $selfCalled = false, string $varName = '') : string`: Returns page body via it's name. If `selfCalled` is true, the name of the object defined in `varName` will be accessible globally. If `loadAdmin` is true, it will look for admin pages.
+- `public function getAllPages() : array`: Returns the list of pages.
+- `public function loadPreview(string $token, string $name)`: Loads saved pages via token and name, and returns it's body.
+
+
+
+### 5.20 paging/renderer
+
+```php
+class renderer
+{
+    private databaseConfig $database;
+    private object $mysqli;
+    public array $head;
+    public array $body;
+    public array $docStructure;
+    public string $page;
+
+    public function __construct()
+    {
+
+        $this->docStructure['doctype'] = "<!DOCTYPE html>";
+        $this->docStructure['structure']['htmlTop'] = "<html>";
+        $this->docStructure['structure']['head'] = "";
+        $this->docStructure['structure']['body'] = "";
+        $this->docStructure['structure']['htmlEnd'] = "</html>";
+
+        $this->head = array();
+        $this->body = array();
+        $this->page = "";
+    }
+}
+```
+
+Usage:
+
+1. Helps with organizing page body.
+2. Sanitizes artifacts from page editor.
+
+
+
+Method:
+
+- `public function renderPage() : string`: Returns structured page body.
+- `public function addToHead(string $html) : void`: Adds content to the page `<head>` before it's rendered.
+- `protected function addHead() : void`: Creates `<head>` element.
+- `public function addToBody(string $html) : void`: Adds content to `<body>` before it's rendered.
+- `protected function addBody() : void`: Creates `<body>` element.
+- `public static function sanitizePage(string $page) : string`: Sanitizes the page content before its rendered.
+
+
+
+### 5.21 plugins/plugins
+
+```php
+class plugins
+{
+    private object $database;
+    private object $mysqli;
+    private object $xml;
+    private object $writeXml;
+    protected array $info;
+
+    public function __construct()
+    {
+        $this->database = new databaseConfig;
+
+        $this->database->checkAuthority() == 1 or die("Fatal error database access for " . $this->database->getCaller() . " was denied");
+        $this->mysqli = $this->database->getConfig();
+
+        $stmt = $this->mysqli->prepare("SELECT * FROM `awt_plugins` ORDER BY `id` ASC;");
+        $stmt->execute();
+        $this->info = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+
+        foreach ($this->info as $key => $plugin) {
+
+            if (file_exists(PLUGINS . $plugin['name'] . DIRECTORY_SEPARATOR . 'plugin.main.php')) {
+
+                if (file_exists(PLUGINS . $plugin['name'] . DIRECTORY_SEPARATOR . 'plugin.xml')) {
+
+                    $this->xml = new XMLReader;
+                    $this->xml->open(PLUGINS . $plugin['name'] . DIRECTORY_SEPARATOR . 'plugin.xml');
+
+                    while ($this->xml->read()) {
+                        if ($this->xml->name != 'plugin' && $this->xml->name != '#text') {
+                            if ($this->xml->nodeType == XMLReader::END_ELEMENT) {
+                                continue;
+                            }
+                            if ($this->xml->name == 'authorizationFile') {
+
+                                $file = explode(' ', $this->xml->readString());
+
+                                $this->info[$key]['xml'][$this->xml->name] = '';
+
+                                foreach ($file as $file) {
+                                    $this->info[$key]['xml'][$this->xml->name] .= '|' . PLUGINS . $plugin['name'] . DIRECTORY_SEPARATOR . str_replace('.SPRT.', DIRECTORY_SEPARATOR, $file);
+                                }
+                            } else {
+                                $this->info[$key]['xml'][$this->xml->name] = $this->xml->readString();
+                            }
+                        }
+                    }
+                }
+            } else {
+                unset($this->info[$key]);
+                array_values($this->info);
+            }
+
+            $this->writeXml = new writeXml;
+
+        }
+    }
+}
+```
+
+Usage:
+
+1. Used by AWT to manage plugins.
+
+
+
+Methods:
+
+- `public function getPlugins() : array`:  Returns the list of plugins.
+- `public function changeStatus(int $id, string $value) : bool`: Enables disables the plugin. `1` enabled, `0` disabled.
+
+
+
+### 5.22 session/sessionHandler
+
+```php
+class sessionHandler
+{
+    private $time;
+    private $keyConfig;
+    private $key;
+}
+```
+
+Usage:
+
+1. Used to handle sessions.
+2. Used to prevent session stealing (WIP).
+
+
+
+Methods:
+
+- `public function sessionHandler() : bool`:  Start the session.
+- `public function sessionRemover($name)`: Removes the session.
+- `protected function sessionClearing() : void`: Clears all sessions and cookies used to verify session ownership.
+- `public function sessionDumper() : void`: Dumps all sessions.
+
+
+
+### 5.23 settings/settings
+
+```php
+class settings
+{
+    private object $database;
+    private object $mysqli;
+    private object $profiler;
+    private object $cache;
+    public array $allSettings;
+
+    public function __construct()
+    {
+        $this->database = new databaseConfig;
+
+        $this->database->checkAuthority() == 1 or die("Fatal error database access for " . $this->database->getCaller() . " was denied");
+
+        $this->mysqli = $this->database->getConfig();
+
+        $this->profiler = new profiler;
+
+        $this->cache = new cache;
+
+        $this->fetchSettings();
+        
+    }
+}
+```
+
+Usage:
+
+1. Create new settings.
+2. Change settings.
+3. Delete settings.
+4. Fetch settings.
+
+
+
+Methods:
+
+- `public function fetchSettings() : void`: Retrieves settings from database and stores them.
+- `public function getSettingsValue(string $name)`: Returns setting value by it's name.
+- `public function getSettingsPermission(string $name)`: Returns required permission level to change certain setting.
+- `public function setSetting(string $name, string $value, int $required_permission = 0)`: Updates setting.
+- `public function createSetting(string $name, string $value, string $category = "Miscellaneous")`: Creates new setting.
+- `public function checkIfSettingExists(string $name) : bool`: Checks if setting exists.
+
+
+
+### 5.24 settings/siteHealth
+
+```php
+class siteHealth extends notifications {
+    public int $numberOfIncidents;
+    public int $numberOfIncidentsToday;
+    public int $numberOfNotices;
+    public int $numberOfNoticesToday;
+    public int $numberOfUnresolvedAttentions;
+    public array $incidentsToday;
+    public array $incidents;
+    public array $noticesToday;
+    public array $notices;
+    public string $health;
+    private int $maxHealth = 100;
+
+    public function __construct()
+    {   
+        $this->lateConstruct();
+        $this->incidentsToday = $this->getNotificationsByDate(date("Y-m-d"), "incident");
+        $this->incidents = $this->getNotificationsOfType(100, "incident");
+
+        $this->noticesToday = $this->getNotificationsByDate(date("Y-m-d"), "notice");
+        $this->notices = $this->getNotificationsOfType(100, "notice");
+
+        $this->numberOfIncidentsToday = count($this->incidentsToday);
+        $this->numberOfIncidents = count($this->incidents);
+
+        $this->numberOfNoticesToday = count($this->noticesToday);
+        $this->numberOfNotices = count($this->notices);
+
+        $attentions = new attention("Health", "check");
+
+        $this->numberOfUnresolvedAttentions = count($attentions->getUnresolved());
+
+    }
+}
+```
+
+Usage:
+
+1. Shows users current health status of the site.
+
+
+
+Methods:
+
+- `public function getHealth() : string`: Returns current health status.
+
+
+
+### 5.25 store/store
+
+```php
+class store
+{
+
+    private object $settings;
+
+    private object $database;
+
+    private object $mysqli;
+
+    private themeInstaller $themeInstaller;
+
+    private pluginInstaller $pluginInstaller;
+
+    private string $package;
+
+    private string $type;
+
+    public string $url;
+
+    protected $response;
+
+    private array $data;
+
+    private string $api;
+
+    public int $avaliablePluginUpdatesNumber;
+
+    public int $avaliableThemeUpdatesNumber;
+
+    public function __construct(string $apiCall = "", string $package = "", string $type = "")
+    {
+
+        $this->api = $apiCall;
+        $this->package = $package;
+        $this->type = $type;
+
+
+        $this->url = "https://store.advancedwebtools.com/api.php";
+
+        $this->data = ['api' => $this->api, 'package' => $this->package, 'type' => $this->type];
+
+        $this->pluginInstaller = new pluginInstaller();
+
+        $this->themeInstaller = new themeInstaller();
+    }
+}    
+```
+
+Usage:
+
+1. Handles installation of themes and plugins.
+
+
+
+Methods:
+
+- `protected function sendRequest()`:  Sends the request to the store.
+- `public function searchPackage()`: Searches for the package in the store.
+- `public function checkAWTVersion()`: Checks for the latest version of AWT.
+- `public function installPlugin(string $downloadPath)`: Installs plugin from the store.
+- `public function installTheme(string $downloadPath)`: Installs theme from the store.
+- `public function searchStore()`: Searches the store for the package.
+
+
+
+### 5.26 store/updater
+
+```php
+class updater extends store
+{
+    public function __construct(string $apiCall = "", string $package = "", string $type = "")
+    {
+        parent::__construct($apiCall, $package, $type);
+    }
+}
+```
+
+Usage: 
+
+1. Updates AWT/Plugins/Themes.
+
+
+
+Methods:
+
+- `public function updatePlugin()`: Updates the plugin.
+- `public function updateTheme()`: Updates the theme.
+- `public function updateAWTVersion()`: Updates AWT.
+
+
+
+### 5.27 themes/modules
+
+```php
+class modules
+{
+    public array $requiredModules;
+}
+```
+
+Usage:
+
+1. Used for themes to register dynamic content. (footers, headers, sidebars etc...)
+
+
+
+Methods:
+
+- `public function addModule($name, $path)`: Registers new module.
+- `public function loadModule($name, $additional_data = '') : string`: Loads the module and returns it's content.
+
+
+
+### 5.28 themes/settings
+
+```php
+class settings extends themes
+{
+
+    public array $settings;
+    private XMLReader $XMLReader;
+    private databaseConfig $dataBase;
+    private object $mysqli;
+
+    protected string $settingsPath;
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->getActiveTheme();
+        $this->settings = array();
+
+        $this->dataBase = new databaseConfig();
+
+        $this->dataBase->checkAuthority() == 1 or die("Fatal error database access for " . $this->dataBase->getCaller() . " was denied");
+        $this->mysqli = $this->dataBase->getConfig();
+
+        $this->settingsPath = THEMES . $this->activeTheme['name'] . DIRECTORY_SEPARATOR . 'settings.xml';
+
+    }
+}
+```
+
+Usage:
+
+1. Used by themes to customize site.
+
+
+
+Methods:
+
+- `public function checkForSettings() : bool`: Checks if settings.xml exists.
+- `public function getSettings() : bool`: Loads all settings.
+- `public function readSettingsFromXML() : bool`: Reads settings from settings.xml.
+- `public function getSettingsFromDatabase()`: Fetches changed settings from the database.
+- `public function checkForSettingInDatabase(string $name) : int`: Checks if there are changed settings stored in the database.
+- `public function changeSetting(string $name, string $value)`: Changes settings.
+- `public function revertToOriginal(int $id)`: Revert given setting to its state from settings.xml
+- `public function getSetting(string $name) : array`: Returns given setting.
+
+
+
+### 5.29 themes/themes
+
+```php
+class themes extends modules
+{
+    private object $dataBase;
+    private $authorized;
+    private object $mysqli;
+    protected array $themes;
+    public array $activeTheme;
+    public string $themeName;
+    public string $themeVersion;
+    public string $themeAuthor;
+    public string $linkToThemeDir;
+
+    public array $settingsPage;
+
+    public function __construct()
+    {
+        $this->dataBase = new databaseConfig;
+        $this->authorized = $this->dataBase->checkAuthority();
+
+        $this->authorized = $this->dataBase->checkAuthority() == 1 or die("Fatal error database access for " . $this->dataBase->getCaller() . " was denied");
+        $this->mysqli = $this->dataBase->getConfig();
+
+        $stmt = $this->mysqli->prepare("SELECT * FROM `awt_themes` ORDER BY `id` ASC;");
+        $stmt->execute();
+        $this->themes = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+    }
+}
+```
+
+Usage:
+
+1. Used by AWT to manage themes.
+
+
+
+Methods:
+
+- `public function getThemes()`: Returns all themes.
+- `public function getActiveTheme(): array`: Returns and sets currently active theme.
+- `public function loadTheme() : string`: Loads active theme.
+- `public function loadCSS(string $path): string`: Returns `<link>` with path to css file.
+- `public function getAssetLink(string $path) : string `: Returns a link to the asset from the base of the theme.
+- `public function loadThemePage(string $name): string`: Loads built-in theme page.
+- `public function checkForCustomizedPage(string $name): bool`: Checks if built-in page has been modified.
+- `public function getAllCustomizedPages(int $id)`: Returns the list of all modified theme pages.
+- `public function revertChanges(int $id)`: Reverts modified pages to their original state.
+- `public function uploadCustomPage(string $name, string $content)`: Saves modified theme page.
+- `public function enableTheme(int $id, profiler $profiler)`: Enables theme.
+
+
+
+
+
 
 
 

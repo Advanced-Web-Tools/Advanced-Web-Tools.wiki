@@ -47,7 +47,7 @@ It's the first page you will see when signing in. From there you can control and
      6. `Mobile view`: shows the pages approximate look on the mobile phone.  (This will not trigger full responsiveness).
      7. `Scene`: Place where you can see what is happening in real time.
 4. In **AWT** everything that is shown on the site is made of block. To add content to your page, click the green button in top right ***Add Block***.
-5. Blocks are grouped together, whenever you install new **plugin** and it comes with blocks. The new group will be shown. To add new block to the page click on the group to expand it, then click on the one of the items that appear.  <insert image> <insert image> <insert image>
+5. Blocks are grouped together, whenever you install new **plugin** and it comes with blocks. The new group will be shown. To add new block to the page click on the group to expand it, then click on the one of the items that appear.       
 
 
 ![Screenshot from 2024-05-09 14-19-40](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/23d9182b-fec4-43b8-8673-fc843c6473d0)
@@ -65,7 +65,7 @@ It's the first page you will see when signing in. From there you can control and
 
 
 7. To move block simply click and hold near the highlighted edge.
-8. To edit text  click on it, a pop-up will appear which is used for formating format it. **Be sure to highlight desired text first!** <insert image>
+8. To edit text  click on it, a pop-up will appear which is used for formating format it. **Be sure to highlight desired text first!**  
 
 ![Screenshot from 2024-05-09 14-21-16](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/f8553832-8c20-4095-b9d1-78b70ed27f74)
 
@@ -257,4 +257,86 @@ Main navigation method on all sites. **AWT** provides an easy and simple way to 
 
 
 <br>
+
+# 7. Media management
+
+**AWT** provides a simple way to upload; **images, audio files, and videos**.
+
+All your media can be organized into albums, and is easily accessible.
+
+
+
+## 1. Uploading new files
+
+1. Go to **My media** page.
+
+2. Click select files at the top of the page.
+
+3. Select the files you want.
+
+4. Click upload.
+
+
+![Screenshot from 2024-05-10 15-01-36](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/4a1e460d-5631-4cc3-8cd0-8fe8401d3c26)
+
+![Screenshot from 2024-05-10 15-01-50](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/c325b9d8-fb97-4000-bc6d-1c3b1d52e71b)
+
+![Screenshot from 2024-05-10 15-01-58](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/9e0342f3-8e19-4a73-8942-2914d905f1ee)
+
+
+## 2. Editing images
+
+**We currently provide only simple image manipulation, such as: cropping, rotating and moving.**
+
+1. Go to **My media** page.
+2. Click the blue button over the image.
+3. Move, crop or rotate it.
+4. Click save changes.
+
+![Screenshot from 2024-05-10 15-02-20](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/b5a6e209-63de-470f-8ade-44c9284340f3)
+
+![Screenshot from 2024-05-10 15-02-06](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/6fe43d5a-d55d-446e-8cb5-98e0241c4815)
+
+![Screenshot from 2024-05-10 15-02-18](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/a517f9a3-ae64-41b3-83a2-e88534b7f097)
+
+
+
+## 3. Creating albums
+
+1. Go to **My media** page.
+2. In the text-box on the right enter the albums name.
+3. Click **Create album**
+
+![Screenshot from 2024-05-10 15-02-33](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/9b4f7b26-edd6-4464-86d7-c988464f9c9e)
+
+
+## 4.  Moving media into album.
+
+1. Go to **My media** page.
+2. Select the files you want.
+3. Click **Move to album**.
+4. A pop-up will appear with the list of your albums.
+5. Click **Move** button next to your desired album.
+
+
+
+![Screenshot from 2024-05-10 15-02-44](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/8e1fbcfd-8665-47ac-b08b-d5dce6543943)
+
+![Screenshot from 2024-05-10 15-02-48](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/dc453269-c23a-4ac3-9f96-e0307046a837)
+
+## 5. Deleting media
+
+**THIS MAY BREAK CONTENT ON YOUR PAGES**.
+
+1. Go to **My media** page.
+2. Select the files you want.
+3. Click **Delete**.
+
+
+
+
+
+
+
+
 

@@ -230,7 +230,7 @@ They also rely on paths that are defined as constants in AWT.
         addDependency('high', 'floatingNavigation', $dependenciePath, '0.0.1');
         ```
     
-  - ## 4.2 Engines functions
+  - ### 4.2 Engines functions
     - `addEngine`: This function is used to register new engine.
       ```php
       addEngine(string $name, string $path, string $version, string $runtime);

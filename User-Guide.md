@@ -1,6 +1,4 @@
-# User guide
-
-## 1. Dashboard
+# 1. Dashboard
 
 In AWT, dashboard is designed to be sleek, modern and familiar. 
 
@@ -11,9 +9,9 @@ In AWT, dashboard is designed to be sleek, modern and familiar.
 
 It's the first page you will see when signing in. From there you can control and manage your site. Only people who have accounts created can access it, and each account can access certain parts of the dashboard based of their permissions.
 
-## 2. Pages
+# 2. Pages
 
-   ### 1.  Creating a empty page:
+   ## 1.  Creating a empty page:
 
 
    <image here>
@@ -25,7 +23,7 @@ It's the first page you will see when signing in. From there you can control and
 ![Screenshot from 2024-05-09 14-19-08](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/ab1f24d9-8741-4bbc-b0e6-0dcd3122d4a1)
    ​     
 
-   ### 2. Editing page
+   ## 2. Editing page
 
 1. If there are pages present, a list with information and options will be shown.
    1. `Edit info`: Clicking a icon below it will allow you to quickly change name, status, or description of the page.
@@ -78,11 +76,11 @@ It's the first page you will see when signing in. From there you can control and
 
 
 
-## 3. Themes
+# 3. Themes
 
 ​	Themes are used to give your website unique look, and feeling. 
 
-### 1. Installing themes from local package
+## 1. Installing themes from local package
 
 1.  Go to your themes page.
 
@@ -110,7 +108,7 @@ It's the first page you will see when signing in. From there you can control and
 
 
 
-### 2. Installing themes from the store
+## 2. Installing themes from the store
 
 1.  Go to your store page.
 2.  Find the theme you like.
@@ -120,7 +118,7 @@ It's the first page you will see when signing in. From there you can control and
 
 
 
-### 3. Removing the theme
+## 3. Removing the theme
 
 1.  Go to the themes page.
 2.  Make sure the theme you are about to remove is not the only one installed and that it's not selected. Otherwise **AWT** will not allow you to do that.
@@ -129,7 +127,7 @@ It's the first page you will see when signing in. From there you can control and
 
 
 
-### 4. Customization
+## 4. Customization
 
 Customization of your website is varying from theme to theme. Each theme has it's own settings and thus customization is unique for each one.
 

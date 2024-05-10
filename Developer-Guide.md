@@ -1,9 +1,8 @@
-# Developer Guide
-## 1. Getting Started
+# 1. Getting Started
 
 Learn the basics of setting up your development environment and contributing to the Advanced Web Tools CMS project.
 
-### 1.1 Standard Installation
+## 1.1 Standard Installation
 
 Ensure you have the following prerequisites installed:
 
@@ -129,7 +128,7 @@ Customize the look and feel of Advanced Web Tools CMS by creating or modifying t
   - Each theme is made of 4 **crucial** files: `theme.php`, `theme.xml`, `settings.xml`, `settings.php`.
   - `theme.php`: This file is responsible for theme behavior. It glues together all other files.
   - `theme.xml`: Provides information about your theme.
-  - `settings.xml`: This file can be empty but it's important for theme customization. It doesn't have a standard how it should be written since everything is handled by `settings.php` which is provided by theme. So everything is up to you.
+  - `settings.xml`: This file can be empty but it's important for theme customization.
 
 ## 6. Testing
 

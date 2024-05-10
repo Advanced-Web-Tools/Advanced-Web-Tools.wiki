@@ -16,7 +16,7 @@ It's the first page you will see when signing in. From there you can control and
 
    <image here>
 
-   1. Go to the pages tab on your dashboard.
+   1. Go to the **pages** tab on your dashboard.
 
    2. In the text-box at the top enter the name of the page and click create.
 
@@ -82,13 +82,9 @@ Themes are used to give your website unique look, and feeling.
 
 <br>
 
-<br>
-
-
-
 ## 1. Installing themes from local package
 
-1.  Go to your themes page.
+1.  Go to your **themes** page.
 
 2.  Click **Add new theme** button at the top.
 
@@ -116,7 +112,7 @@ Themes are used to give your website unique look, and feeling.
 
 ## 2. Installing themes from the store
 
-1.  Go to your store page.
+1.  Go to your **store** page.
 2.  Find the theme you like.
 3.  Click the blue **Install** button.
 4.  Wait until button is showing **Reload required** text.
@@ -126,7 +122,7 @@ Themes are used to give your website unique look, and feeling.
 
 ## 3. Removing the theme
 
-1.  Go to the themes page.
+1.  Go to the **themes** page.
 2.  Make sure the theme you are about to remove is not the only one installed and that it's not selected. Otherwise **AWT** will not allow you to do that.
 3.  Hover over the desired theme's card, and click on the red button in the top right.
 4.  A prompt will appear informing you of the consequences. To confirm click **Delete** button.
@@ -137,7 +133,7 @@ Themes are used to give your website unique look, and feeling.
 
 Customization of your website is varying from theme to theme. Each theme has it's own settings and thus customization is unique for each one.
 
-1. Go to customize page.
+1. Go to **customize** page.
 
 ![image](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/f044ffc0-5725-43f7-810d-30e8397344af)
 
@@ -161,7 +157,7 @@ Example: blocks, animations, statistics, 2FA, ecommerce, dashboard customization
 
 ## 1. Installing plugins from local packages
 
-1.   Go to your plugins page.
+1.   Go to your **plugins** page.
 
 2.   Click **Add new plugin** button at the top.
 
@@ -188,7 +184,7 @@ Example: blocks, animations, statistics, 2FA, ecommerce, dashboard customization
 
 ## 2. Installing plugins from the store.
 
-1.   Go to your store page.
+1.   Go to your **store** page.
 2.   Find the plugin you like.
 3.   Click the blue **Install** button.
 4.   Wait until button is showing **Reload required** text.
@@ -198,7 +194,7 @@ Example: blocks, animations, statistics, 2FA, ecommerce, dashboard customization
 
 ## 3. Removing plugins
 
-1.   Go to your plugins page.
+1.   Go to your **plugins** page.
 2.   Click uninstall on the plugin you don't want to use anymore.
 
 **BE CAREFUL! SOME PLUGINS MAY DEPEND ON OTHER PLUGINS WHICH MAY BREAK YOUR WEBSITE!**
@@ -219,11 +215,9 @@ Main navigation method on all sites. **AWT** provides an easy and simple way to 
 
 <br>
 
-<br>
-
 ## 1. Creating new menu
 
-1. Go to your menus page
+1. Go to your **menus** page
 2. In the text box type the name of the menu, and click create.
 
 ![Screenshot from 2024-05-10 14-40-30](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/e645b240-f966-436f-8080-0ed4d88f66f8)
@@ -232,7 +226,7 @@ Main navigation method on all sites. **AWT** provides an easy and simple way to 
 
 ## 2. Adding new items
 
-1. Go to your menus page
+1. Go to your **menus** page
 2. Select the menu you want to edit by clicking on it in the sidebar.
 3. Click **Add New Item**.
 4. Rename the spawned item from **New Item** to anything you like, and select the page you want it to go to.
@@ -248,7 +242,7 @@ Main navigation method on all sites. **AWT** provides an easy and simple way to 
 
 ## 3. Changing active menu
 
-1. Go to your menus page
+1. Go to your **menus** page
 2. On the menu list find the menu you want to enable, and mark the check-box next to it.
 
 
@@ -334,9 +328,22 @@ All your media can be organized into albums, and is easily accessible.
 
 
 
+# 8. Accounts
 
+An most important aspect of every **CMS** is account management for admins. With **AWT** you have an easy way to create and manage accounts.
 
+All accounts have permission levels.
 
+| Account type | Installing/Uninstalling plugins/themes |              Creating new accounts              | Customization | Creating/Editing Pages | Media management |
+| :----------: | :------------------------------------: | :---------------------------------------------: | :-----------: | :--------------------: | :--------------: |
+|    Admin     |                  Yes                   |                       Yes                       |      Yes      |          Yes           |       Yes        |
+|  Moderator   |                   No                   | Yes (only with moderator or author permissions) |      Yes      |          Yes           |       Yes        |
+|    Author    |                   No                   |                       No                        |      No       |          Yes           |       Yes        |
 
+<br>
 
-
+| Account type | Changing settings | Managing plugins/theme | Sending emails | Deleting accounts | Changing it's own account info (no permission) |
+| :----------: | :---------------: | :--------------------: | :------------: | :---------------: | :--------------------------------------------: |
+|    Admin     |        Yes        |          Yes           |      Yes       |        Yes        |                      Yes                       |
+|  Moderator   |        No         |           No           |      Yes       |        No         |                      Yes                       |
+|    Author    |        No         |           No           |      Yes       |        No         |                      Yes                       |

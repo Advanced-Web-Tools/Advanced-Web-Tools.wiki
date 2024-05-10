@@ -78,7 +78,13 @@ It's the first page you will see when signing in. From there you can control and
 
 # 3. Themes
 
-​	Themes are used to give your website unique look, and feeling. 
+Themes are used to give your website unique look, and feeling. 
+
+<br>
+
+<br>
+
+
 
 ## 1. Installing themes from local package
 
@@ -196,3 +202,59 @@ Example: blocks, animations, statistics, 2FA, ecommerce, dashboard customization
 2.   Click uninstall on the plugin you don't want to use anymore.
 
 **BE CAREFUL! SOME PLUGINS MAY DEPEND ON OTHER PLUGINS WHICH MAY BREAK YOUR WEBSITE!**
+
+
+
+# 5. Store
+
+On the store you can find plugins and themes for your website. If you cannot find the plugin or theme you need, and you know it exists it's probably 	due to incompatibility between version of **AWT** you have and package you want to install.
+
+Installing an add-on is as simple as clicking what you need then pressing install.
+
+
+
+# 6. Menus
+
+Main navigation method on all sites. **AWT** provides an easy and simple way to edit and deploy your menus.
+
+<br>
+
+<br>
+
+## 1. Creating new menu
+
+1. Go to your menus page
+2. In the text box type the name of the menu, and click create.
+
+![Screenshot from 2024-05-10 14-40-30](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/e645b240-f966-436f-8080-0ed4d88f66f8)
+
+<br>
+
+## 2. Adding new items
+
+1. Go to your menus page
+2. Select the menu you want to edit by clicking on it in the sidebar.
+3. Click **Add New Item**.
+4. Rename the spawned item from **New Item** to anything you like, and select the page you want it to go to.
+5. Click save changes.
+
+![Screenshot from 2024-05-10 14-41-16](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/afdc7352-f56d-41c6-9be5-010a64994c59)
+
+![Screenshot from 2024-05-10 14-40-52](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/135b34e7-c6bb-492c-9442-eb8c2d5b41e3)
+
+![Screenshot from 2024-05-10 14-41-03](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/0f9c2cb8-bbd9-4682-ba4e-dbc099d35471)
+
+<br>
+
+## 3. Changing active menu
+
+1. Go to your menus page
+2. On the menu list find the menu you want to enable, and mark the check-box next to it.
+
+
+![Screenshot from 2024-05-10 14-41-24](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/d25ec680-c00d-4e93-9cf6-381ed5d4b03b)
+
+
+
+<br>
+

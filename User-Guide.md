@@ -1,3 +1,5 @@
+# User guide
+
 ## 1. Dashboard
 
 In AWT, dashboard is designed to be sleek, modern and familiar. 
@@ -58,7 +60,7 @@ It's the first page you will see when signing in. From there you can control and
 ![Screenshot from 2024-05-09 14-20-16](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/ba3d32e4-238d-46cf-a12d-ea1c4e550d74)
 
 
-6. Block options, are visible after certain block is selected. They are unique to each block. <insert block>
+6. Block options, are visible after certain block is selected. They are unique to each block. 
 
 ![Screenshot from 2024-05-09 14-20-43](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/7843f9f0-abcb-4d19-b0f7-943dd505695f)
 
@@ -94,10 +96,6 @@ It's the first page you will see when signing in. From there you can control and
 
 6.  Enable the theme.
 
-   <insert image><insert image><insert image><insert image>
-
-
-
 
 ![Screenshot from 2024-05-09 15-36-42](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/34167346-3127-429a-aabb-234d6110da6e)
 
@@ -128,3 +126,24 @@ It's the first page you will see when signing in. From there you can control and
 2.  Make sure the theme you are about to remove is not the only one installed and that it's not selected. Otherwise **AWT** will not allow you to do that.
 3.  Hover over the desired theme's card, and click on the red button in the top right.
 4.  A prompt will appear informing you of the consequences. To confirm click **Delete** button.
+
+
+
+### 4. Customization
+
+Customization of your website is varying from theme to theme. Each theme has it's own settings and thus customization is unique for each one.
+
+1. Go to customize page.
+
+![image](https://github.com/Advanced-Web-Tools/Advanced-Web-Tools/assets/46761434/f044ffc0-5725-43f7-810d-30e8397344af)
+
+2. To customize built-in pages select page from the drop down and click customize.
+
+   1.   Customizing built in pages is the same process as building them in **Page Editor**. Main difference is that here you **CAN NOT**, add blocks.
+
+3. To change settings, change the values that you want and click **Apply** button that corresponds to the setting you changed. You can only change ***one*** setting at a time, you cannot change multiple of them at once.
+
+4.  To revert any changes click **Revert changes**.
+
+
+​	

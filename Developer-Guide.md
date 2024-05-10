@@ -31,7 +31,7 @@ Follow these steps to set up a local development environment:
 
 5. To import tables you can download [latest release from our GitHub repository](https://github.com/ElStefanos/Advanced-Web-Tools/releases/latest). Then use `database-awt.sql` file.
 
-## 2. Understanding the Codebase
+## 2. Structure
 
 Explore the structure and components of the Advanced Web Tools CMS codebase.
 
@@ -48,8 +48,8 @@ Become a contributor and enhance Advanced Web Tools CMS.
 
 - **3.1 Forking the Repository**
 
-- **3.2 Creating Feature Branches**
-  - It is advised to name feature branch using your name and feature/issue number ex. Peter#1234
+- **3.2 Creating Branches**
+  - It is advised to name branches using your name and feature/issue number ex. Peter#1234
 
 - **3.3 Submitting Pull Requests**
   - Make a clear description of what was changed.
@@ -74,7 +74,7 @@ Learn how to create and integrate plugins to extend the functionality of Advance
 
     - `plugin.xml`: Stores info about your plugin like: Icon, Name, Description, Database access and which files need database access. Example of `plugin.xml`:
       ```xml
-
+      
       <?xml version="1.0"?>
       <plugin>
          <name>awtDashboardWidgets</name>
@@ -86,15 +86,15 @@ Learn how to create and integrate plugins to extend the functionality of Advance
        </plugin>
       ```
 
-  - Plugins can be separated into few categories:
-    - `Engine`: Performs certain task at the beginning of page loading or at the end of it. Can also be used to modify certain behaviors ex. prompt a visitor to login before he sees a page.
-    - `Dependency`: A plugin that is crucial for the functionality of other plugins. Organized in 3 categories `high`, `medium`, `low`. The more important it is, it's category is higher. Higher plugins have highest load priority.
-    - `Block`: Plugin whose sole purpose is to create elements for page editor.
-    - `Widgets`: Used to display dynamic content on page.
+  - Plugins can provide stuff like:
+    - `Engines`: Performs certain task at the beginning of page loading or at the end of it. Can also be used to modify certain behaviors ex. prompt a visitor to login before he sees a page.
+    - `Dependencies`: A plugin that is crucial for the functionality of other plugins. Organized in 3 categories `high`, `medium`, `low`. The more important it is, it's category is higher. Higher plugins have highest load priority.
+    - `Blocks`:  Adds elements for page editor.
+    - `Widgets`: Used to display dynamic content on page (WIP).
     - `Dashboard Widgets`: Used to display content on dashboard's home page.
-    - **All of these categories can be combined into a single `plugin.main.php` file.**
+    - **All of these categories can be glued into a single `plugin.main.php` file.**
 
-- **4.2 Plugin Hooks and Events**
+- **4.2 Plugin communication**
 
   - Plugins communicate via POST requests to api.php. If plugin wants to be accessible to other plugins it's class can extend into API class. Then override API method. Example of `plugin.class.php`:
 
@@ -104,7 +104,7 @@ Learn how to create and integrate plugins to extend the functionality of Advance
          parent::__construct();
          //Do something
       }
-
+  
       public function Api() {
           parent::Api();
           //Do something
@@ -118,6 +118,7 @@ Learn how to create and integrate plugins to extend the functionality of Advance
   addToApiExecution("plugin", $class = new Plugin);
   ```
 - **4.3 Plugin development**
+  
   - If you want to develop plugins you can refer to [this documentation](../Plugin-Development).
 
 ## 5. Theming
@@ -133,5 +134,3 @@ Customize the look and feel of Advanced Web Tools CMS by creating or modifying t
 ## 6. Testing
 
 Ensure the stability and reliability of Advanced Web Tools CMS with extensive testing of your instance.
-
-

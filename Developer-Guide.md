@@ -29,7 +29,7 @@ Follow these steps to set up a local development environment:
     private static string $key = "";
   ```
 
-5. To import tables you can download [latest release from our GitHub repository](https://github.com/ElStefanos/Advanced-Web-Tools/releases/tag/latest). Then use `database-awt.sql` file.
+5. To import tables you can download [latest release from our GitHub repository](https://github.com/ElStefanos/Advanced-Web-Tools/releases/latest). Then use `database-awt.sql` file.
 
 ## 2. Understanding the Codebase
 

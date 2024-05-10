@@ -125,7 +125,7 @@ Learn how to create and integrate plugins to extend the functionality of Advance
 Customize the look and feel of Advanced Web Tools CMS by creating or modifying themes.
 
 - **5.1 Theme Development Basics**
-  - Each theme is made of 4 **crucial** files: `theme.php`, `theme.xml`, `settings.xml`, `settings.php`.
+  - Each theme is made of 4 **crucial** files: `theme.php`, `theme.xml`, `settings.xml`.
   - `theme.php`: This file is responsible for theme behavior. It glues together all other files.
   - `theme.xml`: Provides information about your theme.
   - `settings.xml`: This file can be empty but it's important for theme customization.

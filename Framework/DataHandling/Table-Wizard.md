@@ -59,7 +59,7 @@ Calls the parent constructor (`DatabaseManager`) to establish a database connect
 
 ---
 
-### Example — Creating a Table
+### Example - Creating a Table
 
 ```php
 use database\creator\TableWizard;
@@ -105,7 +105,7 @@ CREATE TABLE `articles` (
 ### Purpose
 
 `ColumnCreator` defines the structure of an individual database column.  
-It supports data types, constraints, indexes, default values, and foreign key relations — all encapsulated as reusable PHP objects.
+It supports data types, constraints, indexes, default values, and foreign key relations - all encapsulated as reusable PHP objects.
 
 ---
 
@@ -157,7 +157,7 @@ It supports data types, constraints, indexes, default values, and foreign key re
 
 ---
 
-## Example — Adding a Column
+## Example - Adding a Column
 
 ```php
 $wizard = new TableWizard(2);

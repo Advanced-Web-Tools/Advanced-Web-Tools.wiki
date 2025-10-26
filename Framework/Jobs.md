@@ -148,4 +148,4 @@ During the AWT startup sequence, all job scripts are executed in the following o
 | `awt_domainBuilder.php` | Startup | Constructs the global `HOSTNAME` constant using current domain info. |
 
 The **AWT Jobs System** is an essential part of the initialization pipeline, preparing the framework environment before packages or runtime modules are loaded.  
-These scripts ensure that all global dependencies—autoloading, settings, and domains—are configured and ready for execution.
+These scripts ensure that all global dependencies-autoloading, settings, and domains-are configured and ready for execution.

@@ -125,5 +125,5 @@ When a package includes a `/data/` directory, the installer automatically proces
 ## Summary
 
 The **Package Installer** is the component responsible for introducing and maintaining packages within the AWT environment.  
-It handles every stage — from file upload and manifest reading to database registration, script execution, and cleanup — ensuring reliable and consistent installation for both system and user packages.
+It handles every stage - from file upload and manifest reading to database registration, script execution, and cleanup - ensuring reliable and consistent installation for both system and user packages.
 

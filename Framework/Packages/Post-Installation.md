@@ -41,12 +41,12 @@ interface IPackageInstall
 
 When a package is installed, AWT performs the following steps:
 
-1. **Manifest validation** — Ensures all required metadata fields are valid.  
-2. **Extraction** — The package files are unpacked into the runtime environment.  
-3. **Installer detection** — The system looks for an `install.php` file in the package root.  
-4. **Interface check** — If a class implementing `IPackageInstall` is found, AWT instantiates it.  
-5. **Execution** — The `postInstall()` method is executed with the package ID and name.  
-6. **Result handling** — If `postInstall()` returns `true`, installation is finalized; otherwise, it is rolled back.
+1. **Manifest validation** - Ensures all required metadata fields are valid.  
+2. **Extraction** - The package files are unpacked into the runtime environment.  
+3. **Installer detection** - The system looks for an `install.php` file in the package root.  
+4. **Interface check** - If a class implementing `IPackageInstall` is found, AWT instantiates it.  
+5. **Execution** - The `postInstall()` method is executed with the package ID and name.  
+6. **Result handling** - If `postInstall()` returns `true`, installation is finalized; otherwise, it is rolled back.
 
 ---
 
@@ -97,18 +97,18 @@ This example demonstrates:
         └── ...
 ```
 
-- **install.php** — Contains the class implementing `IPackageInstall`.  
-- **manifest.json** — Metadata and dependency definitions.  
-- **main.php** — Entry point executed after successful installation.
+- **install.php** - Contains the class implementing `IPackageInstall`.  
+- **manifest.json** - Metadata and dependency definitions.  
+- **main.php** - Entry point executed after successful installation.
 
 ---
 
 ## Key Benefits
 
-- **Automation** — No manual SQL migrations required.  
-- **Consistency** — All installers follow the same API contract.  
-- **Safety** — AWT automatically aborts or rolls back failed installations.  
-- **Extensibility** — Any logic can be added to `postInstall()` (database setup, file creation, data seeding, etc.).  
+- **Automation** - No manual SQL migrations required.  
+- **Consistency** - All installers follow the same API contract.  
+- **Safety** - AWT automatically aborts or rolls back failed installations.  
+- **Extensibility** - Any logic can be added to `postInstall()` (database setup, file creation, data seeding, etc.).  
 
 ---
 

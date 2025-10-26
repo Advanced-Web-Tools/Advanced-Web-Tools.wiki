@@ -136,7 +136,7 @@ else {
 - Always set `DEBUG = false` and `REMOTE_INSTALL_FOR_DEVS = false` in production.  
 - Replace the default `DEV_SECRET` with a unique, secure key when developing.  
 - Adjust memory and file size limits based on hosting environment capabilities.  
-- Never expose internal error details to users — rely on AWT’s error templates for output.
+- Never expose internal error details to users - rely on AWT’s error templates for output.
 
 ---
 

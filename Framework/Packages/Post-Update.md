@@ -1,7 +1,7 @@
 # Package Update System
 
 The **Package Update System** defines how AWT packages handle data migrations, schema modifications, and cleanup operations during updates.  
-It provides a standardized interface — `IPackageUpdate` — for defining safe and controlled version upgrades for any package.
+It provides a standardized interface - `IPackageUpdate` - for defining safe and controlled version upgrades for any package.
 
 ---
 
@@ -42,12 +42,12 @@ interface IPackageUpdate
 
 When a package update is triggered, AWT performs the following sequence:
 
-1. **Version check** — Compares the installed version with the one defined in the manifest.  
-2. **Backup** — Existing data and structures are optionally backed up for rollback safety.  
-3. **Update detection** — The system searches for an `update.php` file in the package root.  
-4. **Interface validation** — If a class implements `IPackageUpdate`, it is instantiated.  
-5. **Execution** — The `update()` method is called with the package ID and name.  
-6. **Finalization** — Upon success, the new version is registered and old references are cleared.
+1. **Version check** - Compares the installed version with the one defined in the manifest.  
+2. **Backup** - Existing data and structures are optionally backed up for rollback safety.  
+3. **Update detection** - The system searches for an `update.php` file in the package root.  
+4. **Interface validation** - If a class implements `IPackageUpdate`, it is instantiated.  
+5. **Execution** - The `update()` method is called with the package ID and name.  
+6. **Finalization** - Upon success, the new version is registered and old references are cleared.
 
 ---
 
@@ -99,21 +99,21 @@ final class AWTStoreUpdate implements IPackageUpdate
         └── ...
 ```
 
-- **update.php** — Contains the class implementing `IPackageUpdate`.  
-- **manifest.json** — Defines the new version and compatibility range.  
-- **main.php** — Runtime entry point for the package.
+- **update.php** - Contains the class implementing `IPackageUpdate`.  
+- **manifest.json** - Defines the new version and compatibility range.  
+- **main.php** - Runtime entry point for the package.
 
 ---
 
 ## Key Benefits
 
-- **Automatic upgrade detection** — AWT automatically runs the update script when a newer version is installed.  
-- **Data-safe operations** — Enables schema migrations or data patches without manual SQL.  
-- **Flexible design** — Developers can add or alter tables, seed new data, or perform cleanup tasks.  
+- **Automatic upgrade detection** - AWT automatically runs the update script when a newer version is installed.  
+- **Data-safe operations** - Enables schema migrations or data patches without manual SQL.  
+- **Flexible design** - Developers can add or alter tables, seed new data, or perform cleanup tasks.  
 
 ---
 
 ## Summary
 
 The **AWT Package Update System** ensures consistent and controlled package versioning.  
-By implementing `IPackageUpdate`, developers can automate database migrations, introduce new features, and maintain backward compatibility — all within the AWT runtime lifecycle.
+By implementing `IPackageUpdate`, developers can automate database migrations, introduce new features, and maintain backward compatibility - all within the AWT runtime lifecycle.

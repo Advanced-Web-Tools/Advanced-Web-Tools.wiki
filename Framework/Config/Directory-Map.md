@@ -2,7 +2,7 @@ Directory Map (awt_dirMap.php)
 Overview
 
 The awt_dirMap.php file defines absolute path constants used throughout the AWT Framework.
-These constants provide a centralized directory structure, ensuring that all components — including packages, data handlers, and jobs — can reliably locate their resources regardless of environment or operating system.
+These constants provide a centralized directory structure, ensuring that all components - including packages, data handlers, and jobs - can reliably locate their resources regardless of environment or operating system.
 
 Constant | Description
 -- | --

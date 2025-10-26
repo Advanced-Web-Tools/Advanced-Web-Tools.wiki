@@ -195,4 +195,4 @@ if ($uploaded instanceof DataModel) {
 
 The **Data Manager** serves as the bridge between the AWT database and file system.  
 It provides consistent access, organization, and cleanup of all stored data across packages, users, and the system.  
-Every file in AWT — from icons to media assets — is tracked and managed through this unified component.
+Every file in AWT - from icons to media assets - is tracked and managed through this unified component.

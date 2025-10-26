@@ -66,26 +66,26 @@ $lastQuery | private | string | Stores the last executed SQL query for debugging
 
 Method | Scope | Return Type | Parameters | Description
 -- | -- | -- | -- | --
-__construct() | public | void | — | Initializes the PDO database connection using constants defined in awt_db.php.
-__destruct() | public | void | — | Closes the PDO connection when the object is destroyed.
-table(string $name) | public | self | $name — Table name | Sets the current working table for subsequent operations (used for method chaining).
-insert(array $data) | public | self | $data — Associative array of column-value pairs | Prepares an INSERT query using provided key-value pairs.
-executeInsert() | public | ?int | — | Executes the built INSERT query and returns the last inserted record ID, or null on failure.
-select(array $columns = ['*']) | public | self | $columns — List of columns | Builds a SELECT query for specified columns.
+__construct() | public | void | - | Initializes the PDO database connection using constants defined in awt_db.php.
+__destruct() | public | void | - | Closes the PDO connection when the object is destroyed.
+table(string $name) | public | self | $name - Table name | Sets the current working table for subsequent operations (used for method chaining).
+insert(array $data) | public | self | $data - Associative array of column-value pairs | Prepares an INSERT query using provided key-value pairs.
+executeInsert() | public | ?int | - | Executes the built INSERT query and returns the last inserted record ID, or null on failure.
+select(array $columns = ['*']) | public | self | $columns - List of columns | Builds a SELECT query for specified columns.
 join(string $table, string $on, string $type = 'INNER') | public | self | $table, $on, $type | Adds a JOIN clause to the current SELECT query.
 where(array $conditions, bool $useNot = false, string $conjunction = 'AND') | public | self | $conditions, $useNot, $conjunction | Builds a WHERE clause with parameter binding, supporting AND/OR and negation.
 like(array $conditions, bool $useNot = false) | public | self | $conditions, $useNot | Adds a LIKE or NOT LIKE clause for pattern matching.
 orderBy(string $column, string $direction = 'ASC') | public | self | $column, $direction | Adds an ORDER BY clause to the current query.
 get(?int $offset = null, ?int $limit = null) | public | array | $offset, $limit | Executes a SELECT query and returns the result as an associative array.
-update(array $data) | public | bool | $data — Columns and values | Executes an UPDATE query with provided column-value pairs and WHERE conditions.
-delete() | public | bool | — | Executes a DELETE query using the active WHERE clause.
-getTables() | public | self | — | Loads a list of available tables by joining awt_table and awt_table_structure.
-checkTable(string $table) | public | bool | $table — Table name | Checks whether a table exists in the database.
+update(array $data) | public | bool | $data - Columns and values | Executes an UPDATE query with provided column-value pairs and WHERE conditions.
+delete() | public | bool | - | Executes a DELETE query using the active WHERE clause.
+getTables() | public | self | - | Loads a list of available tables by joining awt_table and awt_table_structure.
+checkTable(string $table) | public | bool | $table - Table name | Checks whether a table exists in the database.
 checkColumn(string $table, string $column) | public | bool | $table, $column | Verifies if a specific column exists within a table.
-getLastQuery() | public | string | — | Returns the last executed SQL query string.
-reset() | public | void | — | Resets all query builder properties and internal state.
-getCallerChain() | private static | string | — | Builds a readable trace of the PHP call chain for debugging.
-showDebugTrace() | private static | void | — | Displays a formatted debug trace if DEBUG mode is active.
+getLastQuery() | public | string | - | Returns the last executed SQL query string.
+reset() | public | void | - | Resets all query builder properties and internal state.
+getCallerChain() | private static | string | - | Builds a readable trace of the PHP call chain for debugging.
+showDebugTrace() | private static | void | - | Displays a formatted debug trace if DEBUG mode is active.
 
 ---
 

@@ -79,10 +79,10 @@ echo $renderer->getDom()->saveHTML();
 
 The **Render** class provides a flexible DOM API for advanced HTML manipulation:
 
-- **`replaceElementsByClassname`** — swaps existing elements with new content.  
-- **`insertBeforeByClassname`** — injects HTML before a target element.  
-- **`insertAfterByClassname`** — appends HTML after a target element.  
-- **`insertIntoByClassname`** — nests new content inside existing elements.
+- **`replaceElementsByClassname`** - swaps existing elements with new content.  
+- **`insertBeforeByClassname`** - injects HTML before a target element.  
+- **`insertAfterByClassname`** - appends HTML after a target element.  
+- **`insertIntoByClassname`** - nests new content inside existing elements.
 
 These methods are fully compatible with AWT’s templating system and are often used during event-driven rendering.
 
@@ -112,7 +112,7 @@ public Render $renderer; // The renderer instance that triggered the event.
 
 | Method | Return | Description |
 |---------|---------|-------------|
-| `getName(): string` | `string` | Returns the event name — `renderer.ready`. |
+| `getName(): string` | `string` | Returns the event name - `renderer.ready`. |
 | `bundle(): array` | `array` | Returns an associative array containing the `renderer` instance. |
 
 ---

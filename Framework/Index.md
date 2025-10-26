@@ -247,5 +247,5 @@ die($doc);
 
 ### Summary Insight
 
-This script acts as the **AWT kernel bootstrap** — assembling all core systems before execution.  
+This script acts as the **AWT kernel bootstrap** - assembling all core systems before execution.  
 By the time routing starts, **packages, events, and settings** are fully initialized, providing a stable environment for the CMS and framework runtime.

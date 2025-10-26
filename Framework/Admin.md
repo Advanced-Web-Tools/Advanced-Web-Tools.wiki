@@ -3,9 +3,9 @@
 The **Admin System** provides authentication, session management, and role-based access control for AWT administrators.  
 It is composed of three primary components:
 
-1. **AdminModel** — represents an administrator entity and manages credentials, permissions, and profile data.  
-2. **AdminAuthentication** — handles login verification and session initialization.  
-3. **Admin** — provides a simplified interface for permission checks and session validation.
+1. **AdminModel** - represents an administrator entity and manages credentials, permissions, and profile data.  
+2. **AdminAuthentication** - handles login verification and session initialization.  
+3. **Admin** - provides a simplified interface for permission checks and session validation.
 
 ---
 

@@ -97,7 +97,7 @@ loadRouters(array $routers) | void | Bulk-loads multiple router instances at onc
 getRoutes() | array | Returns all registered routes, indexed by their names.
 getRouteByName(string $name) | ?Router | Retrieves a specific route by its name.
 getRouteByPath(string $path) | ?Router | Retrieves a specific route by its URL path.
-startRouter() | View \| Redirect | Starts the routing process — matches the current path and executes the corresponding controller action.
+startRouter() | View \| Redirect | Starts the routing process - matches the current path and executes the corresponding controller action.
 handleNotFound() | void | Outputs a 404 response if no routes match the current request.
 
 

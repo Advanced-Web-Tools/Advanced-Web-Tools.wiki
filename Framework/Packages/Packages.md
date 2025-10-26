@@ -13,8 +13,8 @@ Every AWT package consists of the following files:
 |------|--------------|
 | `manifest.json` | Metadata describing the package, versioning, and compatibility. |
 | `main.php` | Entry point for runtime execution. |
-| `install.php` | *(Optional)* Post-installation script — used for operations such as database migrations or setup. |
-| `update.php` | *(Optional)* Post-update script — used for cleanup, migrations, or reconfiguration. |
+| `install.php` | *(Optional)* Post-installation script - used for operations such as database migrations or setup. |
+| `update.php` | *(Optional)* Post-update script - used for cleanup, migrations, or reconfiguration. |
 
 
 By following this principle your package structure should look like this.

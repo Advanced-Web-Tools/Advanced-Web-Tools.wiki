@@ -3,8 +3,8 @@
 The **Redirect System** in AWT provides a simple and unified API for managing page redirections, including returning to the previous page and routing to named destinations.  
 It is composed of two core classes:
 
-1. **Redirect** — handles redirection logic and route mapping.  
-2. **BreadCrumbs** — tracks and stores the last visited page within the user session.
+1. **Redirect** - handles redirection logic and route mapping.  
+2. **BreadCrumbs** - tracks and stores the last visited page within the user session.
 
 ---
 
@@ -73,7 +73,7 @@ $previous = $crumbs->getLast();
 ### Purpose
 
 `Redirect` provides flexible routing and navigation control.  
-It allows developers to redirect users to predefined routes, custom URLs, or the last visited page — all while leveraging the session-based breadcrumb system.
+It allows developers to redirect users to predefined routes, custom URLs, or the last visited page - all while leveraging the session-based breadcrumb system.
 
 ---
 

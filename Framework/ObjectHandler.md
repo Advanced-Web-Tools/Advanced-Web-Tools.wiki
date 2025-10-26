@@ -78,11 +78,11 @@ public static function createObjectFromFile(string $filename): ?object
 
 ## Execution Flow
 
-1. **Class State Snapshot** — Before including the file, the function records all currently declared classes.  
-2. **File Inclusion** — The specified PHP file is included using `include_once`.  
-3. **Class Discovery** — After inclusion, the function compares the new list of declared classes to identify any new ones.  
-4. **Reflection Analysis** — Each new class is inspected via PHP’s Reflection API.  
-5. **Object Creation** — The first non-abstract class found is instantiated and returned.
+1. **Class State Snapshot** - Before including the file, the function records all currently declared classes.  
+2. **File Inclusion** - The specified PHP file is included using `include_once`.  
+3. **Class Discovery** - After inclusion, the function compares the new list of declared classes to identify any new ones.  
+4. **Reflection Analysis** - Each new class is inspected via PHP’s Reflection API.  
+5. **Object Creation** - The first non-abstract class found is instantiated and returned.
 
 ---
 

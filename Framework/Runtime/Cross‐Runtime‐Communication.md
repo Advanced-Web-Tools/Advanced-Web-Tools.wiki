@@ -22,7 +22,7 @@ Since the **Event System** is already explained in detail, this section focuses 
 Shared objects are stored in a globally accessible variable called `$shared`.  
 This global array is created **before any runtime execution begins**, ensuring all runtimes have access to the same shared context.
 
-Each runtime can contribute to this shared state by adding its own data, which can then be accessed by other runtimes — even from different packages.
+Each runtime can contribute to this shared state by adding its own data, which can then be accessed by other runtimes - even from different packages.
 
 ---
 

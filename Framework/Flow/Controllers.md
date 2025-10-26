@@ -42,7 +42,7 @@ It ensures predictable behavior for path management, routing, and view handling.
 > **Extends:** `view\View`
 
 The abstract `Controller` class provides a concrete implementation of `IController` and integrates with AWT’s view rendering system.  
-It defines a standardized environment for controller operation — including root path setup, view directory management, and controller naming.
+It defines a standardized environment for controller operation - including root path setup, view directory management, and controller naming.
 
 ### Properties
 

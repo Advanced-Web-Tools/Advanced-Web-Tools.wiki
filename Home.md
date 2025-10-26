@@ -14,7 +14,7 @@ All functionality beyond the immutable core components (such as the renderer, ro
 Each package follows a custom **runtime life cycle** that ensures deterministic behavior while maintaining high flexibility.  
 This hybrid architecture enables AWT to consistently achieve **95–100 Lighthouse performance scores**, even when running multiple packages simultaneously — including complex dynamic pages, DOM injections, database queries, and runtime event operations.
 
-See [proof of concept](./proof_of_concept/)
+See [proof of concept](./Proof-of-concept/)
 
 ---
 

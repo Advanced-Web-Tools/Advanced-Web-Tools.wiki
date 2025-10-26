@@ -1,4 +1,4 @@
-# AWT Configuration File (`awt_config.php`)
+# AWT Configuration File (awt_config.php)
 
 ## Overview
 
@@ -44,7 +44,7 @@ const DEV_SECRET = "12345678";
 | `REMOTE_INSTALL_FOR_DEVS` | Enables `/dev/install` endpoint for uploading and installing packages remotely. Used exclusively during development. |
 | `DEV_SECRET` | Must match the secret sent with the installation request to authorize remote package installation. |
 
-> ⚠️ **Security Warning:**  
+> **Security Warning:**  
 > Both constants must remain **disabled or changed** in any production deployment to prevent unauthorized package uploads.
 
 ---
@@ -151,3 +151,16 @@ ini_set('display_errors', 0);
 ```
 
 This configuration ensures maximum security and stability in production deployments of the AWT framework.
+
+# Database configuration (`awt_db.php`)
+
+Constant | Type | Description
+-- | -- | --
+DB_HOSTNAME | string | The hostname or IP address of the database server. Commonly set to "localhost" when the database runs on the same machine as AWT.
+DB_USERNAME | string | The username used to authenticate with the database server.
+DB_PASSWORD | string | The password associated with the database user. Should always be kept secure and never exposed publicly.
+DB_NAME | string | The name of the database that AWT connects to. All framework and package tables are stored here.
+DB_TYPE | string | Specifies the database driver type for PDO. Typical value is "mysql", but other supported drivers include "pgsql" (PostgreSQL) or "sqlite".
+
+
+

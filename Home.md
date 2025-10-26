@@ -21,31 +21,7 @@ See [proof of concept](./Proof-of-concept)
 ## For Developers  
 ### Learn About the AWT Framework
 Explore the core architecture, package management system, runtime model, and event-driven execution principles that power AWT.
-- [Architecture](./Architecture)
-- [Packages](./Packages)
-- [Runtime](./Runtime)
-- [Inter-Runtime-Communication](./Inter%E2%80%90Runtime%E2%80%90Communication)
-- [Cross-Runtime-Communication](./Cross%E2%80%90Runtime%E2%80%90Communication)
-- [Event System](./Event-System)
-- [Routers](./Router)
-- [Controllers](./Controllers)
-- [Databases and Models](./Databases-and-Models)
-- [Table Wizard](./Table-Wizard)
-- [Table Management](./Table-Management)
-- [Post-Installation](./Post-Installation)
-- [Post-Update](./Post-Update)
-- [Data Handling](./Data-Handling)
-- [Admin](./Admin)
-- [ObjectHandler](./ObjectHandler)
-- [Redirect](./Redirect)
-- [View](./View)
-- [Renderer](./Renderer)
-- [Settings](./Settings)
-- [Functions](./Functions)
-- [Jobs](./Jobs)
-- [Index](./Index)
-- [Config](./Config)
-- [DirMap](./DirMap)
+### [Framework guide](./Framework-Guide)
 
 ### Learn about AWT CMS
 

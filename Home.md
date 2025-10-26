@@ -14,24 +14,7 @@ All functionality beyond the immutable core components (such as the renderer, ro
 Each package follows a custom **runtime life cycle** that ensures deterministic behavior while maintaining high flexibility.  
 This hybrid architecture enables AWT to consistently achieve **95–100 Lighthouse performance scores**, even when running multiple packages simultaneously — including complex dynamic pages, DOM injections, database queries, and runtime event operations.
 
----
-
-## Proof of Concept
-
-The following images demonstrate the architectural principles of the framework.  
-All pages are dynamically generated with DOM injections, event handling, database operations, and more than 15 active runtime packages.
-
-### Live Website
-
-<img width="972" height="851" alt="AWT live website screenshot 1" src="https://github.com/user-attachments/assets/6d21b781-1cde-4c27-90a9-c0a3e7ddb6b6" />
-
-<img width="959" height="747" alt="AWT live website screenshot 2" src="https://github.com/user-attachments/assets/1ea684b7-3f80-4f8e-88f9-a32baff890f4" />
-
-<img width="959" height="696" alt="AWT live website screenshot 3" src="https://github.com/user-attachments/assets/dd2cec4e-8ba4-4287-be8a-df0f8f6af887" />
-
-### Integrated PHP Server (Local)
-
-<img width="1598" height="868" alt="AWT local server screenshot" src="https://github.com/user-attachments/assets/9c5fb9a5-3cbf-4096-a479-daa1e5ed265e" />
+See [proof of concept](./proof_of_concept/)
 
 ---
 

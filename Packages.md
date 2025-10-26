@@ -188,5 +188,5 @@ private string $path;
 ### Summary
 
 Packages are the **core runtime abstraction** of AWT.  
-They provide true **modularity, runtime extensibility, and deterministic behavior**, allowing developers to add or replace system functionality without affecting the core kernel or requiring a restart.  
+They provide true **modularity, runtime extensibility, and deterministic behavior**, allowing developers to add or replace system functionality without affecting the core.  
 Each package behaves as a **self-contained runtime**, connected through the event system and governed by the AWT micro-kernel.

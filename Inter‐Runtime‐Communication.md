@@ -1,4 +1,4 @@
-# Inter-Runtime Communication
+# Inter-Runtime-Communication
 
 The **Inter-Runtime Communication System** provides a structured and deterministic mechanism for **communication between multiple runtime instances** within the same package.  
 This design enables modular runtimes to share state, invoke methods, and access each other’s controllers, routes, and data layers without direct coupling.

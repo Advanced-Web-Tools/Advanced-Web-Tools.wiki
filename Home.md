@@ -21,8 +21,6 @@ See [proof of concept](./Proof-of-concept)
 ## For Developers  
 ### Learn About the AWT Framework
 Explore the core architecture, package management system, runtime model, and event-driven execution principles that power AWT.
-
-### Framework
 - [Architecture](./Architecture)
 - [Packages](./Packages)
 - [Runtime](./Runtime)
@@ -49,6 +47,8 @@ Explore the core architecture, package management system, runtime model, and eve
 - [Config](./Config)
 - [DirMap](./DirMap)
 
+### Learn abou AWT CMS
+Explore the architecture of workings behind AWT CMS.
 ---
 
 ## For Users  

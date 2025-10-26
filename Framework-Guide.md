@@ -15,7 +15,7 @@ Fundamental components and core architectural design of AWT.
 ### **2. Package Management**
 Learn how AWT handles modularity through runtime packages and extensions.
 - [Packages](./Packages)
-- [PackageInstaller](./PackageInstaller)
+- [PackageInstaller](./Package-Installer)
 - [Post-Installation](./Post-Installation)
 - [Post-Update](./Post-Update)
 - [ObjectHandler](./ObjectHandler)

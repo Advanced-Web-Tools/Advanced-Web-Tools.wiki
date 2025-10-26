@@ -22,11 +22,11 @@ See [proof of concept](./Proof-of-concept/)
 ### Learn About the AWT Framework
 Explore the core architecture, package management system, runtime model, and event-driven execution principles that power AWT.
 
-- [Architecture](url)
-- [Packages]()
-- [Runtime]()
-- [Inter-Runtime Communication]()
-- [Cross-Runtime Communication]()
+- [Architecture](./Architecture)
+- [Packages](./Packages)
+- [Runtime](./Runtime)
+- [Inter-Runtime Communication](./Inter-runtime-communication)
+- [Cross-Runtime Communication](./Cross-runtime-communication)
 - [Event System]()
 - [Routers]()
 - [Controllers]()

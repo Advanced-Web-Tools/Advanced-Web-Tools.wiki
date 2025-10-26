@@ -10,6 +10,8 @@ No static pre-rendering or page caching was used in any of the tests.
 AWT CMS and AWT Framework operates as an on-request runtime.  
 Each HTTP request spawns an isolated execution context, initializes the immutable core, dynamically mounts runtime packages, dispatches events, and terminates upon completion.  
 
+> For technicalities see [architecture](./Architecture)
+
 This design ensures:
 - **Zero persistent memory footprint**
 - **Deterministic runtime behavior**

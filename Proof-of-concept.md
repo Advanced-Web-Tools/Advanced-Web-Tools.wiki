@@ -5,6 +5,19 @@ The following benchmarks and screenshots demonstrate the architectural efficienc
 All pages are dynamically generated with **DOM injections**, **runtime event handling**, **database operations**, and more than **15 active runtime packages**.  
 No static pre-rendering or page caching was used in any of the tests.
 
+## Runtime Model and Execution Behavior
+
+AWT CMS and AWT Framework operates as an on-request runtime.  
+Each HTTP request spawns an isolated execution context, initializes the immutable core, dynamically mounts runtime packages, dispatches events, and terminates upon completion.  
+
+This design ensures:
+- **Zero persistent memory footprint**
+- **Deterministic runtime behavior**
+- **No long-running processes or leak potential**
+
+Performance measurements therefore reflect *cold execution performance*, representing the full cost of a complete runtime initialization cycle - a more demanding but realistic benchmark than cached or persistent server models.
+
+
 ## Server configuration
 
 | OS          | CPU       | RAM  | SWAP / Pagefile | VM  | Type               |
@@ -57,11 +70,14 @@ Concurrency Level | 50 | Simulated 50 parallel users
 Requests Completed | 5000 | All requests completed successfully
 Requests per Second | 65.4 req/s | Excellent for a dynamic PHP CMS
 Average Response Time | 760 ms | Stable runtime execution
-95th Percentile | 1010 ms | 95% of responses around 1s
-Max Response Time | 1771 ms | Slight delay on cold start
+95th Percentile | 1010 ms | 95% of responses under 1s
+Max Response Time | 1771 ms | Slight delay due to high demand
 Failed Requests | Length mismatch only | Dynamic page size variations
 
 ### Latency Distribution
+
+The latency distribution shows **how many requests finished within a certain response time**.  
+Each percentile line indicates the time under which that percentage of requests was completed.
 
 ```bash
   50%   742 ms

@@ -47,8 +47,10 @@ Explore the core architecture, package management system, runtime model, and eve
 - [Config](./Config)
 - [DirMap](./DirMap)
 
-### Learn abou AWT CMS
+### Learn about AWT CMS
+
 Explore the architecture of workings behind AWT CMS.
+
 ---
 
 ## For Users  

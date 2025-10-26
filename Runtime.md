@@ -181,6 +181,7 @@ enum ERuntimeFlags {
 | CreatePassableObject | Creates a "passable" instance of current runtime, which other runtimes within the same package can access. |
 | Controller | Tells `RuntimeHandler` that current runtime provides controllers. |
 | Router | Tells `RuntimeHandler` that current runtime provides routers. |
+| RuntimeLinker | Tells `RuntimeHandler` that current runtime provides a set of sub-runtimes that were declared using `createLink()` method. **NOTE**: Execution order of sub-runtimes is explicitly set by the order of calls for `createLink()` method! |
 | EventDispatcher | Tells `RuntimeHandler` that current runtime is using event system. |
 | WaitForPackage | Tells `Loader` that this runtime depends on other `Runtimes`/`Packages` (explicitly waits for a packages that were defined using `waitForRuntime(string $runtime)` |
 ---

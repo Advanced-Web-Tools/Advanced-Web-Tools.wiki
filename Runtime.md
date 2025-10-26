@@ -174,6 +174,15 @@ enum ERuntimeFlags {
 }
 ```
 
+
+| Flag Type | Description |
+|----------------|--------------|
+| AccessOtherInstances | Enables that specific `Runtime` instance, to access other instances within the same package. |
+| CreatePassableObject | Creates a "passable" instance of current runtime, which other runtimes within the same package can access. |
+| Controller | Tells `RuntimeHandler` that current runtime provides controllers. |
+| Router | Tells `RuntimeHandler` that current runtime provides routers. |
+| EventDispatcher | Tells `RuntimeHandler` that current runtime is using event system. |
+| WaitForPackage | Tells `Loader` that this runtime depends on other `Runtimes`/`Packages` (explicitly waits for a packages that were defined using `waitForRuntime(string $runtime)` |
 ---
 
 ### `ERuntimeExceptions`

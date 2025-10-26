@@ -5,9 +5,9 @@ It provides an extensible and event-driven architecture for generating HTML outp
 
 The system consists of:
 
-1. **IView** — defines the base interface for all view classes.  
-2. **View** — handles template rendering, data binding, and DOM manipulation.  
-3. **Controller** — integrates with the View system to handle routing, view rendering, and shared data logic.
+1. **IView** - defines the base interface for all view classes.  
+2. **View** - handles template rendering, data binding, and DOM manipulation.  
+3. **Controller** - integrates with the View system to handle routing, view rendering, and shared data logic.
 
 ---
 
@@ -31,7 +31,7 @@ The **View System** is tightly integrated with the **Controller** class, allowin
 ### Purpose
 
 `IView` defines the interface that all view controllers must implement.  
-Each implementing class must provide an `index()` method — the default entry point for the view.
+Each implementing class must provide an `index()` method - the default entry point for the view.
 
 ---
 
@@ -73,7 +73,7 @@ class HomeView implements IView
 
 ### Purpose
 
-The `View` class manages the full rendering process — from loading `.awt.php` templates to generating the final HTML output.  
+The `View` class manages the full rendering process - from loading `.awt.php` templates to generating the final HTML output.  
 It supports event-driven hooks (such as `RenderReadyEvent`) and integrates with AWT’s BladeOne-based template engine.
 
 ---
@@ -100,12 +100,12 @@ private DOMDocument $page;         // DOM representation of the rendered view.
 
 ### Rendering Pipeline
 
-1. **View Initialization** — The view directory and file name are defined.  
-2. **Data Bundling** — Provided data is stored and made available to templates.  
-3. **Template Compilation** — The `.awt.php` file is processed via BladeOne with dynamic asset and package handling.  
-4. **DOM Parsing** — The final HTML is parsed into a DOM structure.  
-5. **Event Dispatching** — A `RenderReadyEvent` is fired, allowing additional runtime manipulations before output.  
-6. **HTML Output** — The resulting HTML is returned as a string.
+1. **View Initialization** - The view directory and file name are defined.  
+2. **Data Bundling** - Provided data is stored and made available to templates.  
+3. **Template Compilation** - The `.awt.php` file is processed via BladeOne with dynamic asset and package handling.  
+4. **DOM Parsing** - The final HTML is parsed into a DOM structure.  
+5. **Event Dispatching** - A `RenderReadyEvent` is fired, allowing additional runtime manipulations before output.  
+6. **HTML Output** - The resulting HTML is returned as a string.
 
 ---
 

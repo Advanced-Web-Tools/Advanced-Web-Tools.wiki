@@ -8,7 +8,7 @@ It provides a standardized interface — `IPackageUpdate` — for defining safe 
 ## Overview
 
 Every updatable AWT package can include an `update.php` file inside its root directory.  
-This file is automatically detected by the **Package Manager** when a newer version of the same package is being installed.  
+This file is automatically detected by the **`PackageInstaller`** when a newer version of the same package is being installed.  
 If a class implementing `IPackageUpdate` is found, AWT invokes it to perform update-specific operations.
 
 ---

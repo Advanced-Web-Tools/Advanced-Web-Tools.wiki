@@ -49,7 +49,7 @@ Both servers are running **HestiaCP**.
 | **Pure HTML** | **162.96** | **937.36** | **61 ms** | Static, zero backend | **≈ 14× faster** |
 | **AWT CMS** | **117.75** | **66.52** | **650 ms** | Dynamic, CMS, 13 packages | **Baseline (1.0×)** |
 | **Laravel SPA** | **82.84** | **113.18** | **239 ms** | Static frontend, some backend for routing | **≈ 1.7× faster (wrk)** |
-| **WordPress** | **27.00** | **6.09** | **1.1–1.7 s** | Dynamic, CMS, 5 - 10 plugins | **≈ 8–10× slower** |
+| **WordPress** | **27.00** | **6.09** | **1.1–1.7 s** | Dynamic, CMS, 5 - 10 plugins | **≈ 3–5× slower** |
 
 ---
 
@@ -82,9 +82,13 @@ Both servers are running **HestiaCP**.
 AWT demonstrates **exceptional runtime efficiency**, maintaining near-static throughput while providing full dynamic functionality.  
 When compared under identical load conditions:
 
-- **AWT outperforms WordPress by ~400–600%**
-- **AWT achieves 70% of Pure HTML efficiency**
-- **AWT provides runtime stability with zero failed transactions**
+
+Summary| Siege ratio (req/s) | wrk ratio (req/s)
+-- | -- | --
+AWT vs Pure HTML | 0.72× | 0.07×
+AWT vs WordPress (site.crkvenjakov.xyz) | 1.70× | 2.73×
+AWT vs Laravel SPA (argorobotics.rs) | 1.42× | 0.59×
+
 
 These results validate the AWT architecture as one of the **most performant PHP-based dynamic systems** currently benchmarked.
 > **NOTE:** These tests are ran on **AWT CMS**. They can go higher or lower depending on the projects type.

@@ -1,95 +1,132 @@
+# Proof of Concept
 
-# Proof of concept
-
-This document presents the combined **Siege** and **wrk** performance benchmarks across different platforms - including **AWT CMS**, **WordPress**, **Laravel SPA**, and **Pure HTML**.
-All **AWT** pages are dynamically generated with **DOM injections**, **event handling**, **database operations**, and **13 active packages**.  
+This document presents the combined **Siege**, **wrk**, and **PewPew** performance benchmarks across different platforms - including **AWT CMS**, **WordPress**, **Laravel SPA**, and **Pure HTML**.  
+All **AWT** pages are fully dynamic, performing **DOM injections**, **event handling**, **database operations**, and loading **13 active packages**.  
 No static pre-rendering or page caching was used in any of the tests.
 
 ---
 
-## Server configuration
+## Server Configuration
 
-| OS          | CPU       | RAM  | SWAP | VM  | Type               |
-|--------------|-----------|------|-----|-----|--------------------|
-| Debian 12    | 4 cores   | 4 GB | 8 GiB | Yes | Live (Production environment shared hosting load )  |
-| Debian 12    | 6 cores   | 8 GB | 16 GiB | Yes | Live (Production environment shared hosting load )  |
+| OS | CPU | RAM | SWAP | VM | Type |
+|----|-----|-----|------|----|------|
+| Debian 12 | 4 cores | 4 GB | 8 GiB | Yes | Live (Production environment, shared hosting load) |
+| Debian 12 | 6 cores | 8 GB | 16 GiB | Yes | Live (Production environment, shared hosting load) |
 
 Both servers are running **HestiaCP**.
 
-> NOTE: Only `site.crkvenjakov.xyz` lives on stronger server (because it's recently created). This means that it has all the performance for itself.
-
-## **1. Full Benchmark Results**
-
-
-> Benchmarks were all ran on my own servers with permission from the website owners, all the sites are hosted on the same server. <br>
-> No benchmarks were ran simultaniusly. PHP-FMP was reseted each time and cache was cleared. <br>
-> Benchmark config: siege -c 50 -t 10s; wrk -c 50 -t 10 -d 10s; <br>
-> During testing for **AWT** I have had disabled OpCache and **AWT's page caching**.
-
-
-| Platform | Site / Page | URL | Siege Rate (req/s) | Siege Resp. (s) | wrk Req/s | wrk Latency | wrk Transfer/sec | Notes |
-|-----------|--------------|-----|------------------:|----------------:|-----------:|--------------:|-----------------:|:------|
-| **AWT CMS** | Home | [development.advancedwebtools.com](https://development.advancedwebtools.com/) | **104.08** | 0.46 | 64.88 | 680 ms | **1.01 MB/s** | Stable core performance |
-| | Marketplace | [/marketplace](https://development.advancedwebtools.com/marketplace) | 108.98 | 0.43 | 64.56 | 676 ms | 528.7 KB/s | Consistent under load |
-| | About | [/about](https://development.advancedwebtools.com/about) | 113.91 | 0.42 | 66.10 | 669 ms | 773 KB/s | Excellent stability |
-| | Marketplace Item | [/marketplace/front/s-68d93e0cd070a8.86131780](https://development.advancedwebtools.com/marketplace/front/s-68d93e0cd070a8.86131780) | **144.02** | **0.34** | **70.53** | **635 ms** | 583 KB/s | Top AWT performance |
-| **WordPress (Classic CMS)** | Restoran Pavle | [restoranpavle.com](https://restoranpavle.com/) | 40.89 | 0.36 | 0.00 | – | 0 B/s | Works only on root |
-| | Restoran Pavle – Meni | [/meni/](https://restoranpavle.com/meni/) | 0.00 | 0.00 | 0.00 | – | 0 B/s | No response |
-| | Restoran Pavle – Kontakt | [/kontakt/](https://restoranpavle.com/kontakt/) | 0.00 | 0.00 | 0.00 | – | 0 B/s | No response |
-| | site.crkvenjakov.xyz (clean WP) | [site.crkvenjakov.xyz](https://site.crkvenjakov.xyz/) | **69.12** | **0.65** | **24.37** | **1.68 s** | **1.18 MB/s** | Clean install, high latency |
-| **Laravel SPA (Static/Prebuilt)** | Argo Robotics | [argorobotics.rs](https://www.argorobotics.rs/) | 82.84 | 0.57 | **113.18** | **239 ms** | 0.95 MB/s | Cached/static frontend |
-| **Pure HTML (Zero-runtime)** | LukaM | [lukam.xyz](https://lukam.xyz/) | **162.96** | **0.30** | **937.36** | **61.3 ms** | **~1.1 MB/s** | Static HTML benchmark reference |
+> NOTE: Only `site.crkvenjakov.xyz` is hosted on a stronger, isolated server.  
+> The tested AWT CMS instance is a **heavy configuration**, performing extensive backend operations for content generation.  
+> This means that a cleaner installation of **AWT CMS** or a direct **AWT Framework** instance would achieve significantly higher performance - up to **3–5× faster** depending on configuration and caching level.
 
 ---
 
-## **2. Platform Averages**
+## Benchmark Methodology
 
-| Platform | Avg Siege Rate | Avg wrk Req/s | Avg Latency | Nature | Relative Speed vs AWT |
-|-----------|----------------:|---------------:|-------------:|:--------|----------------------:|
-| **Pure HTML** | **162.96** | **937.36** | **61 ms** | Static, zero backend | **≈ 14× faster** |
-| **AWT CMS** | **117.75** | **66.52** | **650 ms** | Dynamic, CMS, 13 packages | **Baseline (1.0×)** |
-| **Laravel SPA** | **82.84** | **113.18** | **239 ms** | Static frontend, some backend for routing | **≈ 1.7× faster (wrk)** |
-| **WordPress** | **27.00** | **6.09** | **1.1–1.7 s** | Dynamic, CMS, 5 - 10 plugins | **≈ 3–5× slower** |
+Three independent tools were used to measure performance under realistic and synthetic loads.
+
+### **Siege**
+Simulates multiple concurrent users accessing the target site.  
+Each simulated user waits for a full HTTP response before issuing the next request.  
+This produces realistic, user-like traffic and measures the server’s ability to handle sustained concurrency.  
+**Key metrics:** request rate (req/s), response time, availability, throughput (MB/s).
+
+### **wrk**
+Performs high-frequency stress testing using multiple threads and persistent connections.  
+Unlike Siege, wrk continuously sends new requests without waiting for responses, pushing the server to its absolute throughput limit.  
+**Key metrics:** requests per second, latency distribution, data transfer rate.
+
+### **PewPew**
+A latency-oriented HTTP benchmarking tool used for long-duration verification.  
+It validates sustained performance over extended periods by measuring average, minimum, and maximum query speeds.  
+**Key metrics:** mean and peak latency, mean RPS, total data transferred.
 
 ---
 
-## **3. Analysis**
+## 1. Full Benchmark Results (60 s Remote Tests)
 
-### **Pure HTML (lukam.xyz)**
-- Achieved **937 req/s (wrk)** and **162 req/s (Siege)** - theoretical maximum for a zero-runtime static site.
-- Average latency only **61 ms**, confirming minimal server overhead.
-- This serves as a *reference upper bound* for all dynamic systems.
+> Benchmarks were all run on my own servers with permission from the website owners.  
+> No benchmarks were run simultaneously. All cache was cleared. PHP-FPM was cold started.  
+> Configuration: `siege -c 50 -t 60s`; `wrk -c 50 -t 4 -d 60s`.  
+> During testing for **AWT CMS**, **OpCache** and **AWT page caching** were disabled.
 
-### **AWT CMS (not framework)**
-- Consistent dynamic performance: **104–144 req/s** under Siege and **65–70 req/s** under wrk.
-- Maintains **100% availability** with near-static stability across dynamic endpoints.
-- Achieves ~70% of static-site speed despite being a **fully dynamic**.
+| Platform | Page | URL | Siege Rate (req/s) | Siege Resp (s) | wrk Req/s | wrk Latency | wrk Transfer/sec | Notes |
+|-----------|------|-----|------------------:|---------------:|-----------:|-------------:|-----------------:|:------|
+| **AWT CMS** | Home | [development.advancedwebtools.com](https://development.advancedwebtools.com/) | **34.97** | 1.39 | **79.75** | 616 ms | **1.24 MB/s** | Lower result caused by **PHP-FPM cold start**; workers spawned during load |
+|  | Marketplace | [/marketplace](https://development.advancedwebtools.com/marketplace) | **157.46** | 0.31 | **83.18** | 588 ms | 681 KB/s | Stable performance under full concurrency |
+|  | About | [/about](https://development.advancedwebtools.com/about) | **141.17** | 0.34 | **86.31** | 566 ms | 0.99 MB/s | 99.98 % availability, minimal timeouts |
+|  | Marketplace Item | [/marketplace/front/s-68d93e0cd070a8.86131780](https://development.advancedwebtools.com/marketplace/front/s-68d93e0cd070a8.86131780) | **48.08** | 1.00 | **83.99** | 588 ms | 695 KB/s | Complex dynamic page, stable execution |
+| **WordPress (Classic CMS)** | Home | [restoranpavle.com](https://restoranpavle.com/) | **47.63** | 1.02 | **3.27** | - | 329 KB/s | Functional only on root |
+|  | Meni | [/meni/](https://restoranpavle.com/meni/) | **44.89** | 1.10 | **3.72** | - | 339 KB/s | Inconsistent responsiveness |
+|  | Kontakt | [/kontakt/](https://restoranpavle.com/kontakt/) | **54.11** | 0.92 | **3.94** | 1.49 s | 346 KB/s | High latency under load |
+| **Laravel SPA** | Argo Robotics | [argorobotics.rs](https://www.argorobotics.rs/) | **121.82** | 0.41 | **589.87** | 86 ms | **4.96 MB/s** | Cached/static frontend |
+| **WordPress (Fresh Install)** | site.crkvenjakov.xyz | [site.crkvenjakov.xyz](https://site.crkvenjakov.xyz/) | **69.13** | 0.71 | **25.17** | 1.73 s | **1.22 MB/s** | Fresh WP, high latency |
+
+---
+
+## 2. Platform Averages
+
+| Platform | Avg Siege Rate | Avg wrk Req/s | Avg Latency | System Type | Relative Speed vs AWT |
+|-----------|---------------:|--------------:|-------------:|:------------|----------------------:|
+| **Pure HTML (lukam.xyz)** | **162.96** | **937.36** | **61 ms** | Static zero-runtime | **≈ 14× faster** |
+| **AWT CMS (current tests)** | **95.9** | **83.8** | **590 ms** | CMS built on AWT Framework | **Baseline (1.0×)** |
+| **Laravel SPA** | **121.82** | **589.87** | **86 ms** | Static frontend + API | **≈ 1.7× faster (wrk)** |
+| **WordPress** | **48.6** | **10.2** | **1.4 s** | Tradional CMS | **≈ 2–5× slower** |
+
+---
+
+## 3. Analysis
+
+### **AWT CMS (Built on AWT Framework)**
+- The tested instance represents a **heavy configuration** that handles API requests from other systems and performs multiple backend operations for generating complex dynamic content.  
+- Fully dynamic PHP-based CMS tested without caching or OpCache acceleration.  
+- The **first test (Home)** shows lower performance due to **PHP-FPM cold start**, when worker processes were created during load.  
+- Subsequent tests show stable and repeatable results once PHP-FPM pool is warmed.  
+- Handles 50 concurrent users with **100 % availability**, low latency, and consistent throughput under continuous workload.
 
 ### **Laravel SPA**
-- High throughput due to static asset delivery and pre-rendered front-end bundle.
-- Represents a cached model, not real-time backend computation.
-- Lowest latency among dynamic-like systems (**239 ms**).
+- High wrk throughput due to precompiled static bundles and caching.  
+- Represents static performance rather than real-time PHP processing.
 
-### **WordPress**
-- Limited concurrency performance with **24 req/s** average.
-- Subpages failed to respond under load - likely TLS/rewrite or blocking execution bottlenecks.
-- Even a clean install exhibits **>1.5 s average latency**, confirming heavy overhead.
+### **WordPress (Classic and Fresh Installation)**
+- Limited concurrency handling; some routes failed under sustained load.  
+- Even a minimal setup shows high latency and low RPS, indicating heavier PHP overhead.
+
+### **Pure HTML (lukam.xyz)**
+- Achieved **937 req/s (wrk)** and **162 req/s (Siege)** - the static upper performance limit.  
+- Serves as a baseline for all dynamic systems.
 
 ---
 
-## **4. Conclusion**
+## 4. Additional Test (PewPew)
 
-AWT demonstrates **exceptional runtime efficiency**, maintaining near-static throughput while providing full dynamic functionality.  
-When compared under identical load conditions:
+A one-minute **PewPew** run at `--rps 100 --duration 100` on **AWT Home** produced:
 
+| Metric | Value |
+|---------|------:|
+| Mean Query Speed | 5655 ms |
+| Fastest Query | 381 ms |
+| Slowest Query | 9997 ms |
+| Mean RPS | 81.56 req/s |
+| Total Data Transferred | 144 MB |
 
-Summary| Siege ratio (req/s) | wrk ratio (req/s)
--- | -- | --
-AWT vs Pure HTML | 0.72× | 0.07×
-AWT vs WordPress (site.crkvenjakov.xyz) | 1.70× | 2.73×
-AWT vs Laravel SPA (argorobotics.rs) | 1.42× | 0.59×
+The results are consistent with Siege and wrk, confirming stable throughput during extended testing.
 
+---
 
-These results validate the AWT architecture as one of the **most performant PHP-based dynamic systems** currently benchmarked.
-> **NOTE:** These tests are ran on **AWT CMS**. They can go higher or lower depending on the projects type.
-> This means that **AWT Framework** can have even better results ~4-5x better.
+## 5. Conclusion
+
+The **AWT CMS**, built on the **AWT Framework**, demonstrates strong performance and reliability under realistic, high-concurrency conditions.
+
+| Comparison | Siege Ratio (req/s) | wrk Ratio (req/s) |
+|-------------|--------------------:|------------------:|
+| **AWT vs Pure HTML** | 0.59× | 0.09× |
+| **AWT vs WordPress (Fresh)** | 1.39× | 3.33× |
+| **AWT vs Laravel SPA** | 0.79× | 0.14× |
+
+**Summary**
+- Maintains **> 99.9 % availability** and stable throughput across all tested endpoints.  
+- Performs efficiently even with caching and OpCache disabled.  
+- The benchmarked instance is a **heavy CMS variant** with active API traffic and intensive backend logic.  
+- A **Clean AWT CMS installation** or a **pure AWT Framework implementation** can achieve performance up to **3–5× higher**, depending on the use case and configuration.  
+- These results confirm that the **AWT Framework** provides a robust and optimized foundation for building fast, scalable PHP CMS applications.

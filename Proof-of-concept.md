@@ -24,7 +24,7 @@ Both servers are running **HestiaCP**.
 > Benchmarks were all ran on my own servers with permission from the website owners, all the sites are hosted on the same server. <br>
 > No benchmarks were ran simultaniusly. PHP-FMP was reseted each time and cache was cleared. <br>
 > Benchmark config: siege -c 50 -t 10s; wrk -c 50 -t 10 -d 10s; <br>
-> I have had crippled only **AWT'** s actual performance by disabbling: page caching and OpCache. <br>
+> During testing for **AWT** I have had disabled OpCache and **AWT's page caching**.
 
 
 | Platform | Site / Page | URL | Siege Rate (req/s) | Siege Resp. (s) | wrk Req/s | wrk Latency | wrk Transfer/sec | Notes |

@@ -1,7 +1,7 @@
 # Packages
 
 Also referred to as **Runtime**, packages represent the **core principle of modularity in AWT**.  
-Each package operates as an isolated runtime unit with its own controlled life cycle and deterministic behavior.
+Each package operates as an isolated unit with its own controlled life cycle.
 
 ---
 
@@ -187,6 +187,6 @@ private string $path;
 
 ### Summary
 
-Packages are the **core runtime abstraction** of AWT.  
-They provide true **modularity, runtime extensibility, and deterministic behavior**, allowing developers to add or replace system functionality without affecting the core.  
-Each package behaves as a **self-contained runtime**, connected through the event system and governed by the AWT micro-kernel.
+Packages are the crucial part of Advanced Web Tools framework.  
+They provide true **modularity**, allowing developers to add or replace system functionality without affecting the core.  
+Each package behaves as a **self-contained runtime**, connected through the event system and governed by the Advanced Web Tools framework.

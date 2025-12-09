@@ -1,6 +1,6 @@
 # AWT Functions Library
 
-The **AWT Functions** contains all global framework-level functions used during system initialization, error handling, and runtime execution.  
+The **AWT Functions** contains all global framework-level functions used during system initialization, error handling, and package execution.  
 All functions are located within the directory:
 
 ```
@@ -25,7 +25,7 @@ These functions are part of the AWT core and are automatically loaded during sta
 
 ### Purpose
 Defines the **AWT Autoloader**, which dynamically includes class files based on their namespace and directory location.  
-This allows seamless loading of classes from both **core framework directories** and **runtime packages**.
+This allows seamless loading of classes from both **core framework directories** and **packages**.
 
 ### Implementation
 

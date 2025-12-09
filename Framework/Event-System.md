@@ -1,8 +1,9 @@
 # Event System
 
-The *Event System** enables deterministic, event-driven communication between runtimes and packages.  
+The **Event System** enables, event-driven communication between packages.  
 It forms the foundation for **asynchronous, decoupled execution** across the framework.
 
+> Note: This actually is not non-blocking, due to PHP's limitations. This is more like a hook system.
 ---
 
 ## Overview
@@ -16,7 +17,7 @@ It is composed of three key components:
 | `IEvent` | Interface defining the structure of event objects (name and bundled data). |
 | `IEventListener` | Interface defining event listener behavior and event handling logic. |
 
-Each component ensures **non-blocking, event-based execution** across runtime instances while maintaining predictable control flow.
+Each component ensures **event-based execution** across runtime instances while maintaining predictable control flow.
 
 ---
 
@@ -32,7 +33,7 @@ The `EventDispatcher` class manages the full life cycle of event communication -
 - Register listeners under event names.  
 - Dispatch events to all registered listeners.  
 - Collect and return listener responses.  
-- Ensure deterministic event order execution.
+- Ensure event order execution.
 
 ### Properties
 
@@ -157,7 +158,7 @@ All listeners for `user.login` are executed in the order they were registered.
 ## Integration in AWT Runtime
 
 The event system is deeply integrated into the **RuntimeHandler** and **RuntimeAPI** layers.  
-It is used for signaling between packages, notifying system state changes, and invoking runtime-specific actions such as:
+It is used for signaling between packages, notifying system state changes, and invoking specific actions.
 Most of the events are provided from other packages. To know what event you need to listen to. Please contact package developer, or look at the source code / wiki. 
 
 ## Available events out-of-the-box
@@ -183,5 +184,5 @@ Most of the events are provided from other packages. To know what event you need
 
 ## Summary
 
-The AWT Event System provides a **deterministic**, **lightweight**, and **asynchronous** event bus.  
-It ensures reliable communication between runtimes without introducing dependency coupling.
+The AWT Event System provides a **lightweight**, and **asynchronous-like** event bus.  
+It ensures reliable communication between packages without introducing dependency coupling.

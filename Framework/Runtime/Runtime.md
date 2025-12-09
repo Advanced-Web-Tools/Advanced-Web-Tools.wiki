@@ -1,8 +1,8 @@
 # Runtime
 
-Also referred to as **Package**, the **Runtime** layer is the core communication and execution layer for all dynamically loaded **Packages** in the AWT kernel.
+Also referred to as **Package**, the **Runtime** layer is the core execution layer for all loaded **Packages** in the Advanced Web Tools framework.
 
-The runtime system enables **modular execution**, **inter-runtime communication**, and **event-driven orchestration** of independent package instances - each isolated yet connected through the AWT micro-kernel.
+The runtime system enables **modular execution**, **inter-runtime communication**, and **event-driven orchestration** of independent package instances - each isolated yet connected through the the **Advanced Web Tools** micro-kernel.
 
 ---
 
@@ -16,11 +16,11 @@ The AWT runtime system is composed of several interconnected components:
 | **`IRuntime`** | Interface that defines the contract and lifecycle for runtime instances. |
 | **`RuntimeAPI`** | Abstract base implementing `IRuntime`. Provides configuration, event dispatching, and inter-runtime communication. |
 | **`RuntimeLinkerAPI`** | Abstract class extending `RuntimeAPI`, enabling linkage and communication between multiple runtimes within the same package. |
-| **`RuntimeRouterAPI`** | Abstract class extending `RuntimeLinkerAPI`. Adds route management and event dispatching to the runtime. |
-| **`RuntimeControllerAPI`** | Abstract class extending `RuntimeAPI`. Manages runtime controllers and environment setup for dynamic execution. |
+| **`RuntimeRouterAPI`** | Abstract class extending `RuntimeAPI`. Adds route management and event dispatching to the runtime. |
+| **`RuntimeControllerAPI`** | Abstract class extending `RuntimeAPI`. Manages controllers and their setup for dynamic execution. |
 | **`RuntimeHandler`** | Core orchestrator responsible for initializing, configuring, executing, and linking runtime instances. |
 | **`ERuntimeFlags` / `ERuntimeExceptions`** | Enums defining runtime behaviors and exception categories. |
-| **`RuntimeExceptions`** | Base class for handling fatal runtime errors deterministically. |
+| **`RuntimeExceptions`** | Base class for handling fatal runtime errors. |
 
 ---
 
@@ -204,7 +204,7 @@ enum ERuntimeExceptions {
 
 ### `RuntimeExceptions`
 
-Handles deterministic termination of runtime processes in case of configuration or execution errors.  
+Handles termination of runtime processes in case of configuration or execution errors.  
 Each error is associated with an `ERuntimeExceptions` enum value.
 
 | Exception Type | Description |
@@ -219,5 +219,5 @@ Each error is associated with an `ERuntimeExceptions` enum value.
 
 ## Summary
 
-The AWT Runtime system forms the **execution backbone** of the framework.  
-It enables dynamic loading, controlled lifecycle management, runtime linking, and concurrent event-based operation of packages - achieving deterministic, non-blocking, and modular runtime execution across all system layers.
+The Advanced Web Tools Runtime system forms the **execution backbone** of the framework.  
+It enables loading, controlled lifecycle management, linking, and concurrent event-based operation of packages - achieving, non-blocking-like, and modular execution across all system layers.

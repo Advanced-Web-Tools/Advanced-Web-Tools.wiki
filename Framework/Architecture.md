@@ -1,6 +1,6 @@
 # Architecture
 
-The **Advanced Web Tools (AWT)** CMS is entirely built from scratch on top of the **AWT Framework**, designed for modular and fast app creation.
+The **Advanced Web Tools (AWT) Framework** is entirely built from scratch, designed for modular and fast app creation.
 
 Its design philosophy is simple yet powerful:
 > **Use only what is needed. Share what is created.**

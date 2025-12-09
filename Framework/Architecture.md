@@ -1,11 +1,11 @@
 # Architecture
 
-The **Advanced Web Tools (AWT)** CMS is entirely built from scratch on top of the **AWT Framework**, designed for deterministic, event-driven, and non-blocking execution.
+The **Advanced Web Tools (AWT)** CMS is entirely built from scratch on top of the **AWT Framework**, designed for modular and fast app creation.
 
 Its design philosophy is simple yet powerful:
 > **Use only what is needed. Share what is created.**
 
-This principle is implemented through a **modular hybrid architecture**, where each **runtime package** operates as an independent execution context with its own controlled life-cycle.
+This principle is implemented through a **modular hybrid architecture**, where each **package** operates as an independent execution context with its own controlled life-cycle.
 
 > For technical details, see [Runtime](./Runtime/).
 
@@ -19,19 +19,19 @@ It guarantees stability and deterministic runtime execution, while higher-level 
 ### Core Components
 Core represents the static layer of the system. It is always active and cannot be replaced or extended at runtime.  
 It includes:
-- **Runtime** - manages event dispatching, package linking, and deterministic scheduling.  
+- **Runtime** - manages event dispatching, package linking, and scheduling.  
 - **Database** - lightweight data abstraction.  
-- **Router and Dispatcher** - deterministic URL routing system with zero re-evaluation overhead.  
-- **Controllers & Models** - core MVC abstraction.  
+- **Router and Dispatcher** - URL routing system with zero re-evaluation overhead.  
+- **Controllers & Models** - core MVC and ORM abstraction.  
 - **View, Renderer** - dynamic DOM renderer optimized for high-frequency updates.  
 - **Session, Config** - internal service classes ensuring consistent global state.
 - **Many more**
 
-### Runtime Packages
-Runtime represents the dynamic, extendable layer.  
-Each **package** is mounted at runtime and follows a strict event-based life-cycle:
+### Packages
+Package represents a dynamic, extendable layer.  
+Each **package** is mounted as a runtime and follows a strict event-based life-cycle:
 1. **Initialization** - package is registered and verified.  
-2. **Event Binding** - package subscribes to kernel events.  
+2. **Event Binding** - package subscribes to kernel and third-party events.  
 3. **Execution** - package runs in isolated context, sharing only immutable dependencies.  
 
 ---
@@ -59,7 +59,7 @@ The AWT Framework is logically split into two domains:
     │   ├── functions/         # Global helper functions
     │   └── classes/           # Core system classes
     ├── awt_data/              # Persistent data storage
-    │   ├── temp/              # Temporary runtime data
+    │   ├── temp/              # Temporary data
     │   └── media/             # Media storage
     │       ├── icons/
     │       └── uploads/
@@ -68,14 +68,14 @@ The AWT Framework is logically split into two domains:
     │           ├── image/
     │           ├── document/
     │           └── audio/
-    └── awt_packages/          # Installed runtime packages
+    └── awt_packages/          # Installed packages
 ```
 
 ---
 
 ### Summary
 
-AWT’s architecture is a **hybrid between a micro-kernel and a runtime-extensible framework**.  
+AWT’s architecture is like a **kernel**.  
 The core remains immutable, ensuring absolute stability, while the runtime layer provides complete flexibility.  
-This design allows AWT CMS to maintain **high performance (sub-second response times)** even when multiple runtime packages, database operations, and event handlers are active simultaneously.
+This design allows Advanced Web Tools framework to maintain **high performance (sub-second response times)** even when multiple packages, database operations, and events are active simultaneously.
 > See [Proof of concept](./Proof-of-concept)

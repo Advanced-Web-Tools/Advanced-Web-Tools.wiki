@@ -6,7 +6,7 @@ The **AWT Jobs System** defines a set of automatically executed scripts located 
 /awt_src/jobs/
 ```
 
-These jobs are initialized at **framework startup**, before any runtime packages or user-defined modules are loaded.  
+These jobs are initialized at **framework startup**, before any packages or user-defined modules are loaded.  
 They handle early initialization tasks such as **loading global settings**, **building domain constants**, and **activating the autoloader**.
 
 ---
